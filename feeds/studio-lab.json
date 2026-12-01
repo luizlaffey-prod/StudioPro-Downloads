@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.60",
-  "release_id": "35BH",
-  "notes": "Cabeça de hora em nível normal desde o início; fade apenas na vinheta que sai, com sobreposição de referência1-1,5s. Preserva locução completa, assinatura noOUT e mix para música. Sem mudanças de grade, assets ou outros módulos.",
-  "pub_date": "2026-11-27T02:34:03.154079Z",
+  "version": "0.1.0-alpha.35.61",
+  "release_id": "35BI",
+  "notes": "Melhora a variedade musical dentro de cada pasta, priorizando faixas elegíveis menos executadas nas últimas 24 horas. Preserva pesos, separação, programação, modo sequencial, fallback, cabeça de hora e mixagem.",
+  "pub_date": "2026-12-01T05:49:33Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.60/StudioPro-AI-Lab_0.1.0-alpha.35.60_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDVwbkFSZmc2cHl6Q3dIa05XMm9MeWprRlZzWjVBYWJIaTVubW42eWRsM0RvWWJqaEhTeTBCN2c5TWM0OUs1NGR3UDJ3ZGxqVVV4K04xZ2VHT2tvK3cwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzQ1ODEyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42MF9hYXJjaDY0LmFwcC50YXIuZ3oKTFhsZCtLT0pHRmtnMnJFS0ZTdEpIc2g5YU1YcFh2OVpLT0dLcjRMRFNvQ0U1aUZUNnlVRUFZcDBUb3pQbFBtcFlrOFFUNXdDQXRBNE5KV0lPRkV4QWc9PQo=",
-      "sha256": "e41c2e7dacf5a91012d5a897116931ace2ca121804d086aff354ed8f89cc8768",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.60_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.61/StudioPro-AI-Lab_0.1.0-alpha.35.61_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDFaTmJmNjBIOWpScUhlWEx1bFJPL3hMOHZFU3M3d0FSR3pqS3h6clpHUkJVelJUU3FXYlhML2laakJMNktwRUQ5bVo5YUphVnNSUVFXcUpnMW5sd3dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTA0MDIyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42MV9hYXJjaDY0LmFwcC50YXIuZ3oKOXlNajdKSWNidnBNMnRONUkxeEpCUkg4WXd1bVM2ZURuRDlDYmdsRnYrcEkxNEcyaGh1VFdmMy9TaFhZN2RCUU1pVFZ2QkdBN0VaVmEzOHNieDc1RHc9PQo=",
+      "sha256": "7ebec54401fadaef370105824448d5b080f74e5022e0473ee745503b189817cf",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.61_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.60/StudioPro-AI-Lab_0.1.0-alpha.35.60_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDMxR2JHek1GUzFZTGtqamVDNEdsMGFLVmRFc1c2dnZRN2IrcUlnTUFSUnhweWdOL1hBMUFnckhoYm16ZjI0VVJsQktqQkNVQzNWTkZTT3BJaVFpM0FZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk1NzQ1ODEzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42MF94NjQtc2V0dXAubnNpcy56aXAKWFNVWTRwRkFWNUxOZ29CdkJNb1gxZ1VjK1Njb0cwcTZodnpnb3lFTHY1QzNuK0VqTi9lZFl2TDZCcGlWL1BnY2l1TW1LYjY1UndSZWVkRWpiZjFsQ1E9PQo=",
-      "sha256": "c9a97e0a64ddbd67c59a3af049417030de4f24a443efa0374caffe7d5f44f837",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.60_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.61/StudioPro-AI-Lab_0.1.0-alpha.35.61_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDdGTEYwY2FIUEQ2Qm8wT3JmTkNkWVM5WDBldjNOT1VzK2lISzNFcmNKVURUSlNhUVN1a2w2Ujl3TDQ0YkJnNU5BQ2Z4MjFRdjhSUlJhKy9SS3pDN0FBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTA0MDIzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42MV94NjQtc2V0dXAubnNpcy56aXAKNXJBN2xHQTRjdU96RVF3YWdFb1VDRHBjVnNwbmhXZUZLM3hVajFIbG9SVmZGRWlSV013ZE1TZGNBTUlTaEQwSS9lMFdIS05SaGNFZFNWRDFBcTZEQmc9PQo=",
+      "sha256": "a21951a179ce4c89424b8e39ab84024efe63f3e32ecd6586703f581bea65dfc0",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.61_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-11-27T02:34:03.154095Z"
+  "build_date": "2026-12-01T05:50:26.007100Z"
 }
