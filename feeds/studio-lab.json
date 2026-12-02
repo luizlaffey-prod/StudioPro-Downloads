@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.61",
-  "release_id": "35BI",
-  "notes": "Melhora a variedade musical dentro de cada pasta, priorizando faixas elegíveis menos executadas nas últimas 24 horas. Preserva pesos, separação, programação, modo sequencial, fallback, cabeça de hora e mixagem.",
-  "pub_date": "2026-12-01T05:49:33Z",
+  "version": "0.1.0-alpha.35.62",
+  "release_id": "35BJ",
+  "notes": "StudioPro35BJ: entrada cheia da cabeça de hora, sobreposição com o fechamento comercial e preservação da assinatura final. Roteamento da voz isolada para o barramento de locução existente. Mantém programação, pastas e modos. Instale quando a rádio puder reiniciar.",
+  "pub_date": "2026-12-02T02:12:29Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.61/StudioPro-AI-Lab_0.1.0-alpha.35.61_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDFaTmJmNjBIOWpScUhlWEx1bFJPL3hMOHZFU3M3d0FSR3pqS3h6clpHUkJVelJUU3FXYlhML2laakJMNktwRUQ5bVo5YUphVnNSUVFXcUpnMW5sd3dZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTA0MDIyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42MV9hYXJjaDY0LmFwcC50YXIuZ3oKOXlNajdKSWNidnBNMnRONUkxeEpCUkg4WXd1bVM2ZURuRDlDYmdsRnYrcEkxNEcyaGh1VFdmMy9TaFhZN2RCUU1pVFZ2QkdBN0VaVmEzOHNieDc1RHc9PQo=",
-      "sha256": "7ebec54401fadaef370105824448d5b080f74e5022e0473ee745503b189817cf",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.61_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.62/StudioPro-AI-Lab_0.1.0-alpha.35.62_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDBNQkh0M0tVL1pXcXN0ZzJPRDhKQUhLdEFjb0ZUaHhnNU1mU3MwUWFJUGQ3cnNlazN3T2lYU1hxQ3NndkRrYkZFdG4zanRWS0FMZnlUZVhaNEs3R0E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTc3NDU0CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42Ml9hYXJjaDY0LmFwcC50YXIuZ3oKSEdsRUlCM2l3ZGUxZ0M3UUlya2pINzNjQWJiWFJ1dHJ4V1Byc0lJcW5NOVdubnBkV2tYd2UreVZsWU51ZHBNdElHNUc5N1R5UmN0RHBiWTN5b3FtRGc9PQo=",
+      "sha256": "c144c95cf716d6ac18c01233556be20f7318fa638f0d1c0656466cce9143deee",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.62_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.61/StudioPro-AI-Lab_0.1.0-alpha.35.61_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDdGTEYwY2FIUEQ2Qm8wT3JmTkNkWVM5WDBldjNOT1VzK2lISzNFcmNKVURUSlNhUVN1a2w2Ujl3TDQ0YkJnNU5BQ2Z4MjFRdjhSUlJhKy9SS3pDN0FBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTA0MDIzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42MV94NjQtc2V0dXAubnNpcy56aXAKNXJBN2xHQTRjdU96RVF3YWdFb1VDRHBjVnNwbmhXZUZLM3hVajFIbG9SVmZGRWlSV013ZE1TZGNBTUlTaEQwSS9lMFdIS05SaGNFZFNWRDFBcTZEQmc9PQo=",
-      "sha256": "a21951a179ce4c89424b8e39ab84024efe63f3e32ecd6586703f581bea65dfc0",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.61_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.62/StudioPro-AI-Lab_0.1.0-alpha.35.62_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDUwNXIxUmQraFgvWlVtbDlxWFAxR09HcE11Tjd3VWliNzNvaTRObC9FWDFIWTJJVk5vWSsrSm12Y3FQdUF5MVRDRktFK2JmaG9Dak1oN0hmWXhpbFFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTc3NDU0CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42Ml94NjQtc2V0dXAubnNpcy56aXAKR0VpM3hGZDNlQjVIZXdDaTdRcGwvaDZYaTVuVlFQeUFxUVhKYjJrcEx0U0hOTDRFSUpwQ244Mm9ZTm5LWUNYaElrbHMvQkh5T29ZNWswRHhZK3BxQ0E9PQo=",
+      "sha256": "4d5da896c30bf8dd5bc44e82d769a208c772b0705c977d717a2341522c363be4",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.62_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-01T05:50:26.007100Z"
+  "build_date": "2026-12-02T02:13:18.290541Z"
 }
