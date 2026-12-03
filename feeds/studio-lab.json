@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.65",
-  "release_id": "35BM",
-  "notes": "Pesquisas musicais históricas verificadas ficam salvas para reaproveitamento, sem validade automática de sete dias. Recuperação restrita do prazo automático legado; preserva fontes, revisão, idioma, identidade, regras do Remote Manager e personalidade dos locutores. Mantém35BL para rollback.",
-  "pub_date": "2026-12-03T04:24:41Z",
+  "version": "0.1.0-alpha.35.66",
+  "release_id": "35BN",
+  "notes": "Registra a decisão e o motivo de ausência das curiosidades junto à locução e ao relatório horário. Distingue regra, consulta, provedor, banco e texto final, preservando regras e personalidade. Não é correção comprovada da entrega de curiosidades; mantém 35BM para rollback.",
+  "pub_date": "2026-12-03T05:54:39Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.65/StudioPro-AI-Lab_0.1.0-alpha.35.65_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHoxbEtvaVQwMU00eXBnR21YOEJTR2RZVjYxWDdpWlhKZWpqNkFMOFNxa1A5djNveTU3SUJrNFdxZWxVNnJ3KzNTRXk5S0Qzci9vaDg4Y0F3R3FvUVFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjcxODA3CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42NV9hYXJjaDY0LmFwcC50YXIuZ3oKdUM5NG1iODlYd2diVnFuQjRvWVR6UUZTQzRDQ0FjdzVxY2R6WDhmVUtuVXdDOGNxbGF1R0tlTGdsSzg2UG9TME1tOXNHWFdlVWZWZ3pXd2FIUkRKRHc9PQo=",
-      "sha256": "4f7c598e4ee06c4ae139d5e9ed219007e41690b820a684accbb6350f2ff1afdc",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.65_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.66/StudioPro-AI-Lab_0.1.0-alpha.35.66_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDVBNHJyNzhMYnpOTmtPTzJzbFJSaVhkSU1GVXJPYVhkdmkwV3lNNlN6aVc1LzEzU1hBQnUxcDgyaGtCelJEM0U1OENCZDYxR0ZrK1JPZm5tQUJDV3dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mjc3MjE1CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42Nl9hYXJjaDY0LmFwcC50YXIuZ3oKNEI2Wlg1dmdaRGZ2ZmxHOG80YWgzdmhydmloMDZPeTVUejJhSGxOSkZtNzMrTGwrdFVuU2t6SlFubnR6dzg4OHk1SHlqSEdTTDJ1QW5iVXVhYy9DQ1E9PQo=",
+      "sha256": "cb8b2fb041f208e3a979925e815fd4e249ff7b1b5c9a5f6a9474be6a24b61501",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.66_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.65/StudioPro-AI-Lab_0.1.0-alpha.35.65_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDRYN0wrazkyMVRIOTFPRnBwUDhrUW5qZlRpVFZDRkZYaGNGYjdNMW5CK2tNeXRKV05RdWlSUlFjUC9YekFwSmhnT0FPNUVsNGw3dGI2YTFnUzZiUEFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjcxODA4CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42NV94NjQtc2V0dXAubnNpcy56aXAKU1pqVStKWFdlTVh1a2t0ODhFczd6Sjh3Yms5dFFxNFk4Z0ZlRVd1ZW1mRjJrNmJBdXFPRjhyMzdrdCtzcDc0RDNUdmVBbnQ2NkdrM054eU5KVVVtQ3c9PQo=",
-      "sha256": "13528a28eae503bbc2fa7a29be5342ef4dd19bb695bc8e7c4ee4e7e4c3194460",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.65_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.66/StudioPro-AI-Lab_0.1.0-alpha.35.66_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHd3MjdsbWFOaVRXRXNDSnJiSU9HcjYrZGl1V2FqakxtaVFNSjA5d1pEK1cvTzZSNFJZWjRYVC8zeXlWbXZGS0R5aTBvM0FIdGpOQ1lOenNZZkljZXdZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2Mjc3MjE2CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42Nl94NjQtc2V0dXAubnNpcy56aXAKdUdSaXVmVHdlUkpSRUJOTEpFZHllR3hlcDg3MUVrYjFqUEVKSFZGTEdpWHpZcGhXa2VJZm53cmozWVJBWml0TWk4WUhMdWkyUHg5VFdXcHpCa1NXQ0E9PQo=",
+      "sha256": "9dc3abf3025677e2907c65c72917a14281e3723dd2f1430c78a6fc1c03a48b5f",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.66_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-03T04:24:57.488839Z"
+  "build_date": "2026-12-03T05:54:51.335568Z"
 }
