@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.67",
-  "release_id": "35BO",
-  "notes": "Preserva marcadores manuais da Biblioteca durante a importação de Cue Profiles e o processamento em lote. Distingue o perfil local do OUTRO disponível do ProCue. Mantém os diagnósticos da35BN, programação e demais módulos. Rollback35BN preservado.",
-  "pub_date": "2026-12-03T18:28:01Z",
+  "version": "0.1.0-alpha.35.68",
+  "release_id": "35BP",
+  "notes": "AutoCue automático para músicas novas e na fila sem MIX, preservando MIX guardado e OUTRO do ProCue. Espera manual cancelável/limitada sem liberar análise ativa. Pipeline nativo Mac com fixtures sintéticas validado; escuta musical humana, Windows30min e24/7 não homologados. Rollback35BO preservado.",
+  "pub_date": "2026-12-04T03:50:39Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.67/StudioPro-AI-Lab_0.1.0-alpha.35.67_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUCtGRmRuQVdaTGliUittYnBJbXFOby81aytXYVJ2d1JFcnJ6QnZvQy9kQXRCSkZCekQ5dDBkTnUwQzBpblUrSWx4VXlRbTdDQlk1QUltSURKZG4wUndrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzIyNDI1CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42N19hYXJjaDY0LmFwcC50YXIuZ3oKS0xwWSt5ZDVuak93SFhEUllScDcwdTV5bCt6ZjlYaGdpL0l0M2xnUUZSMlNZWUpFUGF4aWExSndWUTVhRmNhRXY2dmpPSGh0Ui9tWnYzNVZWUU9wRHc9PQo=",
-      "sha256": "dd4bb0b67a798d941439e5db85c2b89835133fa53905adb53f0382526d193a79",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.67_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.68/StudioPro-AI-Lab_0.1.0-alpha.35.68_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUC9xd0M5TXBFUUE1NDVVcnlVMndGS1VFUXRvL0NoeGJOY1ZtMnNlTm9PeFY0bFUvZFcxY0x5QzlNREx3Vlp2ejJnQjB3M0JVMTNnNk5DYUk3STg5MXdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzU2MTcyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42OF9hYXJjaDY0LmFwcC50YXIuZ3oKRHIySUJ2a2F4SmU3ZDZXZC9kOUhuT1hTd2diN0NibHpzSHRaY0x6VDBGMys4WmVYM3J2K2hDYU16QWVqWjRhamxZcWVPS2RiMjk1RFA4RUY2aTVUQ0E9PQo=",
+      "sha256": "28479988634f4d1e67f2853e7d45190ff1a50c6b7a9b99078c412c27b58ab123",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.68_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.67/StudioPro-AI-Lab_0.1.0-alpha.35.67_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDB5eHJVdW16NTFhSWFtS0ExWEJhWmJhZ1paV0lFK1dieUE4R1JCckZQVVBFSS9EQWxydDRBNEFDUWJlaXh6bmRqL0JQdHNueElldnhVOG4zK3MxNmdjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzIyNDI1CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42N194NjQtc2V0dXAubnNpcy56aXAKNDhLSngrMzdDVU9aWlRPREhYcld3QmhrcFY4ZkpoT1ZZc2FuY0xoaWhjL214ZXNtNlV4NzN1L2NFcTdGZmdueWdiQW11OFJBSXh2dlIwYVREOHU0QXc9PQo=",
-      "sha256": "24684435e2e337fce9e27a97f920f5597520977207f04104fb1de9556242c40d",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.67_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.68/StudioPro-AI-Lab_0.1.0-alpha.35.68_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUCtua2QrT3hGNDRRZWJBVGJhTUU0TDlzWFpMYnNqanFPcG1ydTllSHpCVTYrTmNHYXdFQTMxYk9xbnJaNXVJTVZkYStHamc3Z1Zpd1BESS9vUTRtcXdRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzU2MTcyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42OF94NjQtc2V0dXAubnNpcy56aXAKamNVaXI0b2h6RFRRejc5NmNIOGZidmM5dmRxNGw2bUNkN0tkS0xxMUVteTJOdHJDOU1hcG1MWndXR2ZYb2E0TGhDVUxOUkUwaWJ0RjdYOUJ5MmNGQUE9PQo=",
+      "sha256": "5aa6a15b672eb1f52b314094d3c087162539f2042cb6023e52af85a29a1acf98",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.68_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-03T18:28:16.715407Z"
+  "build_date": "2026-12-04T03:51:06.716106Z"
 }
