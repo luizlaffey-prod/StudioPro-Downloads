@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.69",
-  "release_id": "35BQ",
-  "notes": "StudioPro35BQ — melhorias do pacote combinado\n\n- Medidor de saída real L/R, aviso de silêncio sem stream e forma de onda real. Quando a saída estiver fora da cobertura do grafo, mostra Medição indisponível.\n- Faixa Programação pausada há X; informa o motivo quando a pausa é do sistema. Pausar continua funcionando com um clique.\n- Evento com horário cedo usa enchimento em vez de esperar em silêncio, conforme os modos safe, exact e window.\n- Fila vazia tenta a reserva de emergência antes de pausar; se não houver nada tocável, informa a pausa do sistema.\n- Nas locuções em português: NSYNC → ên sínc; SLCHD/SLCHLD → SoulChild. Preserva idioma e opt-out.\n\nLimites conhecidos\n- Cerca de 1s sem sinal do último spot para a vinheta foi medido em laboratório e ainda não foi confirmado no ar.\n- Recarregar programação e editar programa não protegem o enchimento.\n- Não houve teste de execução no Windows.\n\nPublicar não comprova instalação ou transmissão. Nenhuma instalação ou reinício da rádio é executado por esta entrega.\n\nPor decisão de Luiz, os ensaios pendentes do aplicativo completo (IPC e fumaça Mac) ficaram para a validação de funcionamento no Windows no ar. Os testes de código, builds e integridade dos pacotes foram mantidos.",
-  "pub_date": "2026-12-04T22:55:21Z",
+  "version": "0.1.0-alpha.35.70",
+  "release_id": "35BR",
+  "notes": "StudioPro 35BR (0.1.0-alpha.35.70) — continuidade dos intervalos comerciais\n\n- Corrige o caso em que uma música entrava entre a chamada do intervalo, a vinheta e os spots.\n- Quando precisa de música de enchimento, decide antes de anunciar o intervalo.\n- Mantém o bloco já iniciado unido, inclusive quando um spot falha.\n- Evita anunciar ou preparar novamente um intervalo sem nenhum spot tocável conhecido.\n- Preserva cabeça de hora, mixagem, volumes e programação.\n\nLimites: a validação operacional desta versão será no Windows no ar. Arquivos ainda não sondados podem falhar depois; a recuperação existente continua responsável. Esta correção não altera o mixer nem trata o intervalo sem sinal medido anteriormente entre último spot e vinheta.\n\nPublicação não comprova instalação nem sucesso acústico. Esta entrega não força instalação ou reinício da rádio.",
+  "pub_date": "2026-12-05T01:31:58Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.69/StudioPro-AI-Lab_0.1.0-alpha.35.69_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHluQ201ZHN3NlRvS052YkVudy9FQlpZdlVCVFkxSXpMc0hCcWVKek8vektVK3V5Q0RtR1FJV3ZmOXREYVFaNkJuVVBsQzFkR0xId0pzZXI3MzhLemd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDI0NzM1CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42OV9hYXJjaDY0LmFwcC50YXIuZ3oKbUNGUFA5dWJxQi9Mb1B6cEtNYUFVRUZGUmZ0NnJ4QndVbm5pREZ0SE9rN2NSeWduVlRRSXZEcEtyTzFXMG13WVFRaThEMktjZWtJR2xTWGw3MjhjRHc9PQo=",
-      "sha256": "aa2e45339e19daf741998c3510d87438112df1d1604ad2af18fc825bd43222f4",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.69_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.70/StudioPro-AI-Lab_0.1.0-alpha.35.70_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDI5MGVkMWJUVFRpQ0x0U0xtVzhOUjFkZ3lEb1FVM3pGRnBGK25HbEJRWWNiWW9VeDV1aVpmU2ZHc3EraDBkYnNXQmNlQjJ4UmNldGRmOHk1cXZoSEFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDMzODQ4CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43MF9hYXJjaDY0LmFwcC50YXIuZ3oKTHFqZTN5OHZzcFJub0w3YklPYjFLNmxuMnF0S3poNDJhU2xJRW5URC92ZmtvczVUcVQyeHY2a2hKZ2Y3NElvWUtJcTB5NkpRbUgvL2REa282OW10RFE9PQo=",
+      "sha256": "8f8f632e1dbef23fe3e7cf480b77b55a0a5c3dfd63388244b540885daae7a9cc",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.70_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.69/StudioPro-AI-Lab_0.1.0-alpha.35.69_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDJLcnVOT04rbFBjczB5MldwdHNUODAvbDlLakJoOUZvYTBKVlJKL3VVYTlyeE1BdXk5dC9MWkt5eUJGeFBkZjE5VHdCZGR5UTY2WHZnOElxTUJKa1EwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDI0NzM1CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS42OV94NjQtc2V0dXAubnNpcy56aXAKR0N5ZWlUZ0F5Y1ZoaUh2bVZPL0lOWWpyZUlwTEx4aEdsSmY5eVlvWDBkWG5xNEY3SnVLTVc4ZnZyWWoyZXhKL3Rpaytndzc5RDdFa0RhVmNyYjJ6Q1E9PQo=",
-      "sha256": "5294a0702ad370defe00ab40ca0ea45a05b2744e4a3e71d6bb846da4af1e6af9",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.69_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.70/StudioPro-AI-Lab_0.1.0-alpha.35.70_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDdkTFhBcWF1ekJwTE1QYzVwU0daVHJFNDVybEVwc1hZM0EzWG5GU05RV0EzUVFqWUU1RVQ3b3ljRkplbXdZeXpqVXlBS1VmL1AxY01RcGxCbGNBK1FzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDMzODQ5CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43MF94NjQtc2V0dXAubnNpcy56aXAKblNCTGc5NW11R2dNdGFuUCtCd0VwZEJrMGNJRlZFcHlyQVQwcXNmaWpFZVI5MjNuRVhGL0Y0ZWZCaDllTnVMTHFkM0JXRzdaczhlc2RHbGpKUEIvQ1E9PQo=",
+      "sha256": "64ba062615382a46b7d2de54e513a261f4b70fd78b619b8f625886302635e6bb",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.70_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-04T22:56:10.350873+00:00"
+  "build_date": "2026-12-05T01:36:15.859390Z"
 }
