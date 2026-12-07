@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.71",
-  "release_id": "35BS",
-  "notes": "StudioPro 35BS — proteção de continuidade C3\n\n- Proteção automática contra silêncio e reprodução travada, com tentativas limitadas e alertas.\n- Recuperação de arquivo indisponível e retorno comercial sem voz pronta, preservando a sequência e a identidade do bloco.\n- Rede para cauda silenciosa de músicas; não corta cabeça de hora ou conteúdo protegido por essa regra de cauda.\n- Medição estéreo na transmissão e supervisão do áudio em segundo plano.\n- Preservação do enchimento válido ao recarregar a programação.\n- MIX automático baseado no corpo da música e START conservador, preservando MIX manual e ProCue. O valor de 15 dB do MIX é provisório para a escuta do Luiz.\n- Chaves por parte em Sistema → Proteção de continuidade; webhook desligado por padrão. A supervisão G pode ser desligada na hora; as opções de inicialização do WebView2 são fixas e seu recuo é a 35BR.\n\nLimites conhecidos\n- Não houve execução Windows ou aceite de duas horas minimizado, USB/HDMI e áudio no ar.\n- As suítes não apresentaram falhas novas por nome, mas conservam falhas anteriores documentadas.\n- A confirmação curta de recuperação no Mac não equivale ao laboratório longo completo.\n- O tap não mede cabo, mesa ou transmissor. Para falar com microfone externo ao app, pause a programação.\n- Este pacote não inclui o deck U2 nem atualiza separadamente o Commercial Manager ou Remote Manager.\n\nAssinaturas do atualizador: presentes e verificadas em todos os pacotes. Windows sem Authenticode. Mac com assinatura ad-hoc como na35BR, sem DeveloperID ou notarizaçãoApple; a operação da chave Apple não concluiu. Luiz autorizou esta publicação para testar no Windows no ar. Publicação não comprova adoção ou execução na estação.",
-  "pub_date": "2026-12-06T04:56:40Z",
+  "version": "0.1.0-alpha.35.72",
+  "release_id": "35BT",
+  "notes": "StudioPro35BT — recuperação limitada do aplicativo\n\n• Reabre o StudioPro após falha comprovada, com no máximo duas tentativas automáticas. Na terceira falha, para e registra o incidente.\n• Duas horas contínuas de reprodução com o processo respondendo zeram a sequência. Pausa e suspensão interrompem a contagem.\n• Prepara avisos à equipe StudioPro e ao responsável verificado da emissora, com registro persistente e proteção contra duplicação.\n• Protege o encerramento normal e a passagem para o atualizador.\n\nLimites: Windows e entrega real dos e-mails ainda precisam de validação operacional. Avisos dependem de conexão, pareamento, token válido e destinatário habilitado. Aceitação do e-mail pelo provedor não comprova entrega ou atendimento humano. Sem mudanças na programação, mixagem, AutoCue ou U2.\n\nAssinaturas: assinatura do atualizador; Windows sem Authenticode. Mac com assinatura ad-hoc, sem Developer ID ou notarização Apple.\nRollback:35BS permanece disponível. Nenhuma instalação ou reinício foi forçado na rádio.",
+  "pub_date": "2026-12-07T02:03:17Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.71/StudioPro-AI-Lab_0.1.0-alpha.35.71_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUCtkK2wvcWFWUHFyMnhvWVNyY1MwVFQ3ekM3TmJ6bGthY3g5RkVseWc1d2lrWHVqS2VEKzRHQitGMmgzNWFsWDVNYTloeE42c3hQTlNtUDY1bkdXNmdNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTMyOTY1CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43MV9hYXJjaDY0LmFwcC50YXIuZ3oKSlZidzhUY05Eem1HT0tNMWRpK2FTYkR3Tkk1QTVxdDZmS2pLUWE0Qy9VWVJRYVpIY2Y0NktqMFlUT08yZ05YdjN0eHBkYk5NSC93NDBrYXVwajdMRFE9PQo=",
-      "sha256": "526ec39c27d5f9ba84f564ff04c0c8aeb6688ba8c104aa600ebdbf909c791f28",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.71_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.72/StudioPro-AI-Lab_0.1.0-alpha.35.72_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHpDTnZrTmtlMlFUbFF4dTkyL25DUUtlYUpCcC9iUHZFcGE3SGhaZnluMmhXcFNMOXVFQWxvMG1Xamx5NStPOUIraExJUkt2eG4zRnZFWnRvdGNUL1FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjA4NzI0CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43Ml9hYXJjaDY0LmFwcC50YXIuZ3oKOWhkSGJscXU0ZHdOYzJUU05RSG41VEJaTkcwSDRGdFREZzZvNzNJM3hDK2lZN0tWeVlPY3lqNjdRY3MrRGJmcVV3UmhzRGhPRE85Si9nSVIvSG1NQnc9PQo=",
+      "sha256": "8ff202eb140fdffc24ec29e57aef81c752ba054648296f685f5a4aa08540436f",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.72_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.71/StudioPro-AI-Lab_0.1.0-alpha.35.71_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHd0VWdwR2pJV3RBVWl1Zzk5d2ZPakh1ZlR1VHhGOGlhamxvQWwyT29VSXZZalZqRHY2UWZua1dmZzBwT3BneVlxZmkvUzFjUTY0WlZvakkzcE9XaVFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NTMyOTY2CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43MV94NjQtc2V0dXAubnNpcy56aXAKb0VWL0tvcTZRRUFsMGl4STF3VVJOUDV4aGxFYkhLNkplZjRwVzNUS045ME5laGQ1cExMdld3VmlWQll6bk5kcTVyRGhLMkd5bTdZR1JOWmR3WFd1Q1E9PQo=",
-      "sha256": "7669b2f3e1f33a8e4961d89f4e3dbd0e97a8b35decbde0432677b95ad6f7b6e3",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.71_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.72/StudioPro-AI-Lab_0.1.0-alpha.35.72_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHlqZnRORWxrMk1rTWlGUUJmVXlZRXRlK1ZRcmpOVjl6L3Q3bWpvbkRXWDhMdEpUOEEzV3ZxcmVkVTZyalJFbEFjSjBkYWlpSGlsN1dYaGxkTTBqelEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjA4NzI0CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43Ml94NjQtc2V0dXAubnNpcy56aXAKbnVLaG5FREd3RUpuczJEWEJqL2NIRlBweWVPNmN5eUFDTEVmTTNhUmh0NXB0c0Ftbk9MaFFXQXN5M2w1RmRmUU9VbVREMFZkeEVndE9sOTZDTlF3Q3c9PQo=",
+      "sha256": "14d23b041a5d159df9f9ab8c351e3f25c67bc8075899ef7d551afc0066a2c9ce",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.72_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-06T04:56:51.007957Z"
+  "build_date": "2026-12-07T02:03:34.719685Z"
 }
