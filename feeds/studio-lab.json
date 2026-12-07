@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.72",
-  "release_id": "35BT",
-  "notes": "StudioPro35BT — recuperação limitada do aplicativo\n\n• Reabre o StudioPro após falha comprovada, com no máximo duas tentativas automáticas. Na terceira falha, para e registra o incidente.\n• Duas horas contínuas de reprodução com o processo respondendo zeram a sequência. Pausa e suspensão interrompem a contagem.\n• Prepara avisos à equipe StudioPro e ao responsável verificado da emissora, com registro persistente e proteção contra duplicação.\n• Protege o encerramento normal e a passagem para o atualizador.\n\nLimites: Windows e entrega real dos e-mails ainda precisam de validação operacional. Avisos dependem de conexão, pareamento, token válido e destinatário habilitado. Aceitação do e-mail pelo provedor não comprova entrega ou atendimento humano. Sem mudanças na programação, mixagem, AutoCue ou U2.\n\nAssinaturas: assinatura do atualizador; Windows sem Authenticode. Mac com assinatura ad-hoc, sem Developer ID ou notarização Apple.\nRollback:35BS permanece disponível. Nenhuma instalação ou reinício foi forçado na rádio.",
-  "pub_date": "2026-12-07T02:03:17Z",
+  "version": "0.1.0-alpha.35.73",
+  "release_id": "35BU",
+  "notes": "StudioPro35BU ·0.1.0-alpha.35.73\n\n• Reinício remoto manual do StudioPro Windows pelo Remote Manager, em rede local ou Worldwide, com permissão explícita e o mesmo supervisor da35BT. Gravação e leitura de volta precisam confirmar o estado; o retorno exige confirmação nativa vinculada ao pedido. Sem supervisor ou confirmação válida, a operação é recusada ou permanece sem sucesso confirmado. O receptor Mac continua não suportado.\n• Presença automática nas locuções regulares: opção desligada por padrão, com nivelamento/presença e música sob a fala. Mantém os ganhos manuais e não altera cabeças de hora, notícias ou o mixer geral quando desativada.\n• Identificação manual de músicas com AudD e ACRCloud, preservando AcoustID. Usa chaves próprias no aplicativo que contém o áudio; Library Local/Worldwide consulta a estação. Resultados são prévias e não gravam tags automaticamente.\n\nRemote Manager0.3.79, ProCue0.2.25 e Library Manager0.1.16 são distribuídos separadamente. Commercial Manager0.1.27 permanece intacto. O deck U2 não entra nesta entrega.\n\nLimites: Mac com assinatura ad-hoc, sem notarização; Windows sem Authenticode. Execução e áudio reais no Windows ainda precisam ser confirmados. A suíte ampla conserva93falhas brutas:92da base e1asserção de timing discriminada, sem nova falha estável de produto;7027testes passaram,14foram pulados e108casos foram acrescentados. Não houve instalação ou reinício da rádio por esta publicação.",
+  "pub_date": "2026-12-07T04:45:22Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.72/StudioPro-AI-Lab_0.1.0-alpha.35.72_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHpDTnZrTmtlMlFUbFF4dTkyL25DUUtlYUpCcC9iUHZFcGE3SGhaZnluMmhXcFNMOXVFQWxvMG1Xamx5NStPOUIraExJUkt2eG4zRnZFWnRvdGNUL1FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjA4NzI0CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43Ml9hYXJjaDY0LmFwcC50YXIuZ3oKOWhkSGJscXU0ZHdOYzJUU05RSG41VEJaTkcwSDRGdFREZzZvNzNJM3hDK2lZN0tWeVlPY3lqNjdRY3MrRGJmcVV3UmhzRGhPRE85Si9nSVIvSG1NQnc9PQo=",
-      "sha256": "8ff202eb140fdffc24ec29e57aef81c752ba054648296f685f5a4aa08540436f",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.72_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.73/StudioPro-AI-Lab_0.1.0-alpha.35.73_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHhFSXRadWZvcmJlM09Cc05OSFIxV0J4RyswM2o0U1FNZlFZaTcxeVNDeFBQRnl3K3dmaWZDUGtxRUlTbFJtRkRSdkYzMzhZdFR5b3JSb3NwWUdyakFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjE4Njg2CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43M19hYXJjaDY0LmFwcC50YXIuZ3oKQkFVMFFKaEw5VExCdytNMWpNMzZYenlFcVowRms0UGYwYXlEdXhJUmMwcXhia1ltL05nR1QyendJcW43cCtRR2hwZXI1NSs3K2ppK0xldWw2Smk0QkE9PQo=",
+      "sha256": "4a5a344051f415cb4b6544ea92aa38a9a55ce52a1fb8faf9d3b38c235cb93cc7",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.73_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.72/StudioPro-AI-Lab_0.1.0-alpha.35.72_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHlqZnRORWxrMk1rTWlGUUJmVXlZRXRlK1ZRcmpOVjl6L3Q3bWpvbkRXWDhMdEpUOEEzV3ZxcmVkVTZyalJFbEFjSjBkYWlpSGlsN1dYaGxkTTBqelEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjA4NzI0CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43Ml94NjQtc2V0dXAubnNpcy56aXAKbnVLaG5FREd3RUpuczJEWEJqL2NIRlBweWVPNmN5eUFDTEVmTTNhUmh0NXB0c0Ftbk9MaFFXQXN5M2w1RmRmUU9VbVREMFZkeEVndE9sOTZDTlF3Q3c9PQo=",
-      "sha256": "14d23b041a5d159df9f9ab8c351e3f25c67bc8075899ef7d551afc0066a2c9ce",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.72_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.73/StudioPro-AI-Lab_0.1.0-alpha.35.73_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHk4b1NMdzQrbnRSOGF5aCtyUnVRS3l2WktGdnRyblJGZUk3RTBLbU5UdnVpQ1JrZ20zMVZESDJsdGppWWFHVUNYRGdyZVdvbGRkb0oxV3FhdUZmNVEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NjE4Njg3CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43M194NjQtc2V0dXAubnNpcy56aXAKZ1NzMW9HWUtQL1RqbGpMV3U0bjMrWU12UE0rMmRrR0dLcXBvSGtubVVwVXBwRGtJSnc2VWJZWHUrUG9PNkdVN3lEZU5vMER2dGttbitmZzUyQ2ZrQWc9PQo=",
+      "sha256": "9a9dbd933080ed84a40d339966262fd3c64b94210f4a69a9cc8c73e518575fad",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.73_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-07T02:03:34.719685Z"
+  "build_date": "2026-12-07T04:45:32.642433Z"
 }
