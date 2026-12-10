@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.76",
-  "release_id": "35BX",
-  "notes": "StudioPro 35BX — recuperação editorial e assinatura Windows\n\nCorrige a distinção entre a identificação obrigatória da emissora e o uso opcional do slogan, para evitar rejeitar uma locução válida por repetição de slogan.\n\nQuando o AURA devolve uma recusa confirmada por ausência de notícias novas antes de gerar a voz, faz uma única tentativa limitada de nova pesquisa dentro da ocorrência original. Isso não autoriza repetir notícia vencida nem garante pauta nova. Os avisos operacionais explicam o motivo real.\n\nA mixagem, cabeças de hora, comerciais, rotação, configurações e módulos permanecem preservados.\n\nWindows: aplicativo, componentes, desinstalador e instalador assinados com Azure Artifact Signing para Luiz Laffey Productions, com carimbo de tempo. SignTool e WinVerifyTrust aprovaram os nove arquivos extraídos do pacote exato em executor Windows isolado. Nenhum instalador ou aplicativo foi executado nessa verificação.\n\nMac: assinatura ad-hoc, sem Developer ID/notarização. As assinaturas do atualizador são verificadas separadamente das assinaturas do sistema operacional.\n\nLimites: os testes locais passaram com duas falhas de tradução já existentes na base e nenhuma falha nova por nome. Não houve novo teste de interface nativa, geração TTS real, escuta, aceite operacional Windows ou confirmação no ar. Publicar não prova adoção pela estação nem sucesso de notícias/locuções no ar.\n\nRollback preservado:35BW/0.1.0-alpha.35.75.",
-  "pub_date": "2026-12-10T01:51:58Z",
+  "version": "0.1.0-alpha.35.77",
+  "release_id": "35BY",
+  "notes": "StudioPro35BY — programas prontos completos\n\nProgramas prontos entram como um único episódio e tocam integralmente, mesmo quando seu término ultrapassa a faixa nominal da grade. Os comerciais que cairiam dentro do episódio são preservados para depois dele, na ordem e sem duplicação. A correção mantém o horário original para auditoria e protege a sequência no playout.\n\nA reprodução das músicas comuns, as regras de rotação e as demais transições permanecem fora deste ajuste. Não foi alterada a configuração salva da emissora.\n\nPublicação e adoção são estados distintos. Esta preparação não comprova execução no Windows nem resultado ouvido no ar. O relatório final registrará os testes realmente concluídos e os limites restantes.",
+  "pub_date": "2026-12-10T06:19:22Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.76/StudioPro-AI-Lab_0.1.0-alpha.35.76_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDZIUmx4eElkdFQvUTVNclhvNmpwd1BER0xiV0gwak1KL2hLWWdmTlRKSG1mY0M0b2UvaDhKcGYvRUJuMGxaSmJpSGpHN25jT2pHNW56dHMxVGtzWUFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODY2ODg2CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43Nl9hYXJjaDY0LmFwcC50YXIuZ3oKbEpGYmtPUDRQR2Zrc0pxK3pDbFBYR055Sk5KNEZRbFFDVmdxSDhmeFJvNE13OFA0Rk5JSFRFNFByYWFwdmwyNnZlMXZGMTN0QjQ3RS9pRTBLODk0RHc9PQo=",
-      "sha256": "20767af11cca53df65ee5f736bdeaf134f4c4ec8a11da1a03782a9a7185baf13",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.76_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.77/StudioPro-AI-Lab_0.1.0-alpha.35.77_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHlOM2VUQkFMVkgvU2lnT0ZQcEpXZ2tvMWN1dlB4anJtY3c1QjAweThabzNVaXlIem9BV3BsV2ozYzhueXVSMEYvdHZHOVh5d1NoRGtZUnQ1T1hEMkFrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODgzNDE4CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43N19hYXJjaDY0LmFwcC50YXIuZ3oKaWNrTDArRldjN3ZFYVlTdHB3bmJJK0p1RmJkaXhsZ2lrTkdlNmlaamkvbGFNOHEyQXlqb1Y2SW1HazdMK3ZhRjd4aXIzR2xzd0tPVktGaU9ESlQ0Q3c9PQo=",
+      "sha256": "d637e420abc5d7925ffc9e94ae0029bd793c976c87eb30a1e081800b45025a6c",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.77_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.76/StudioPro-AI-Lab_0.1.0-alpha.35.76_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUCsrTDhtbUh3b1BlYTEwL2FxRjBWRFdjam84b0hVUFpyZXNVTnNlazVTR3J1KzFmRDNsNlYydDA4bTQxYnREZm9SOU05Ny8rSHc3WVhVWXFLaWl3c1FNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODY2ODg2CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43Nl94NjQtc2V0dXAubnNpcy56aXAKN1ErN21vNmtKOWZQQytXbGJvai9CUHNJdFlXU05DSllleDg1bjZ0aDQ3M3ZhUnhqSG04SXdKS2l3VEs4d3RFT1krUEE0dEYyNG5PMWFIL0VSek1hRHc9PQo=",
-      "sha256": "da217242cb8721ef082a45fa9a236864c904e076dc480ad4ace07a4addb89cb1",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.76_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.77/StudioPro-AI-Lab_0.1.0-alpha.35.77_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDhZYyswV0dwM1JHay9Gc05HSzRldUpMQTFubkgyNm91K0dXQXpkaDZRNytnTHBaYkMyWDYxcGRmNlZFT1RGK2lvdUJGbi92OHdOeGZZWGVqejlCbGdJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODgzNDE4CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43N194NjQtc2V0dXAubnNpcy56aXAKdEQ0K3pJeFRZOStTSjdsRkM3dzJ2bFJaSkozbmVwaXVNU1Q1d0VCWjZ4YVZVWjdnL2V4dUtWdlVuS2hqclZrS3VjS2U2YWRvU01IeGN0YTIxUUNXRHc9PQo=",
+      "sha256": "cd05653191f832f2460057ce5478e370ad7a1732560666018747d7fd70680dd9",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.77_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-10T01:52:10.920972Z"
+  "build_date": "2026-12-10T06:19:38.706270Z"
 }
