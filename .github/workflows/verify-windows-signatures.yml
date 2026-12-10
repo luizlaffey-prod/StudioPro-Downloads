@@ -1,0 +1,134 @@
+name: Verify Windows distribution signatures
+on:
+  workflow_dispatch:
+    inputs:
+      release_id:
+        description: Private draft release ID in this repository
+        required: true
+        type: string
+      asset_id:
+        description: Signed NSIS ZIP asset belonging to that draft
+        required: true
+        type: string
+      zip_sha256:
+        required: true
+        type: string
+      setup_sha256:
+        required: true
+        type: string
+      payload_manifest:
+        description: JSON mapping eight SHA256 hashes to public binary names and roles
+        required: true
+        type: string
+permissions: {}
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RELEASE_ID: ${{ inputs.release_id }}
+      ASSET_ID: ${{ inputs.asset_id }}
+      ZIP_SHA256: ${{ inputs.zip_sha256 }}
+      SETUP_SHA256: ${{ inputs.setup_sha256 }}
+      PAYLOAD_MANIFEST: ${{ inputs.payload_manifest }}
+    steps:
+      - name: Verify exact draft installer and extracted payloads without executing them
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $repo = 'luizlaffey-prod/StudioPro-Downloads'
+          if ($env:GITHUB_REPOSITORY -ne $repo) { throw 'Repository mismatch' }
+          foreach ($id in @($env:RELEASE_ID, $env:ASSET_ID)) {
+            if ($id -notmatch '^[1-9][0-9]{0,19}$') { throw 'Invalid numeric ID' }
+          }
+          foreach ($hash in @($env:ZIP_SHA256, $env:SETUP_SHA256)) {
+            if ($hash -notmatch '^[a-f0-9]{64}$') { throw 'Invalid SHA256' }
+          }
+          $manifest = ConvertFrom-Json -AsHashtable $env:PAYLOAD_MANIFEST
+          if ($manifest.Count -ne 8) { throw 'Expected exactly eight extracted PE payloads' }
+          foreach ($hash in $manifest.Keys) {
+            if ($hash -notmatch '^[a-f0-9]{64}$') { throw 'Invalid payload SHA256' }
+          }
+          $headers = @{ Authorization = "Bearer $env:GH_TOKEN"; Accept = 'application/vnd.github+json'; 'X-GitHub-Api-Version' = '2022-11-28' }
+          $release = Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/releases/$env:RELEASE_ID" -Headers $headers
+          if (-not $release.draft) { throw 'Only unpublished draft releases are admitted' }
+          if ($release.tag_name -notmatch '^studio-0\.1\.0-alpha\.[0-9]+\.[0-9]+$') { throw 'Unexpected draft tag' }
+          $asset = @($release.assets | Where-Object { [string]$_.id -eq $env:ASSET_ID })
+          if ($asset.Count -ne 1 -or $asset[0].name -notmatch '^StudioPro-AI-Lab_0\.1\.0-alpha\.[0-9]+\.[0-9]+_x64-setup\.nsis\.zip$') { throw 'Asset does not belong to expected draft' }
+          $work = Join-Path $env:RUNNER_TEMP ('signature-check-' + [guid]::NewGuid())
+          New-Item -ItemType Directory -Path $work | Out-Null
+          $zip = Join-Path $work 'distribution.zip'
+          $handler = [System.Net.Http.HttpClientHandler]::new()
+          $handler.AllowAutoRedirect = $false
+          $client = [System.Net.Http.HttpClient]::new($handler)
+          try {
+            $request = [System.Net.Http.HttpRequestMessage]::new([System.Net.Http.HttpMethod]::Get, "https://api.github.com/repos/$repo/releases/assets/$env:ASSET_ID")
+            $request.Headers.Authorization = [System.Net.Http.Headers.AuthenticationHeaderValue]::new('Bearer', $env:GH_TOKEN)
+            $request.Headers.Accept.ParseAdd('application/octet-stream')
+            $request.Headers.UserAgent.ParseAdd('StudioPro-signature-verification/1.0')
+            $response = $client.SendAsync($request).GetAwaiter().GetResult()
+            if ([int]$response.StatusCode -in @(301,302,303,307,308)) {
+              $location = $response.Headers.Location
+              if ($location.Scheme -ne 'https' -or -not $location.Host.EndsWith('.githubusercontent.com')) { throw 'Unexpected asset redirect' }
+              $downloadClient = [System.Net.Http.HttpClient]::new()
+              try { $bytes = $downloadClient.GetByteArrayAsync($location).GetAwaiter().GetResult() } finally { $downloadClient.Dispose() }
+            } elseif ([int]$response.StatusCode -eq 200) {
+              $bytes = $response.Content.ReadAsByteArrayAsync().GetAwaiter().GetResult()
+            } else { throw "Draft asset unavailable: HTTP $([int]$response.StatusCode)" }
+            [IO.File]::WriteAllBytes($zip, $bytes)
+          } finally { $client.Dispose(); $handler.Dispose() }
+          Remove-Item Env:GH_TOKEN
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:ZIP_SHA256) { throw 'ZIP SHA256 mismatch' }
+          $archive = [IO.Compression.ZipFile]::OpenRead($zip)
+          $setup = Join-Path $work 'setup.exe'
+          try {
+            if ($archive.Entries.Count -ne 1 -or $archive.Entries[0].FullName -notmatch '^StudioPro AI Lab_0\.1\.0-alpha\.[0-9]+\.[0-9]+_x64-setup\.exe$') { throw 'Unexpected ZIP member' }
+            [IO.Compression.ZipFileExtensions]::ExtractToFile($archive.Entries[0], $setup, $false)
+          } finally { $archive.Dispose() }
+          if ((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant() -ne $env:SETUP_SHA256) { throw 'Setup SHA256 mismatch' }
+          $sdk = Join-Path ${env:ProgramFiles(x86)} 'Windows Kits\10\bin'
+          $signtool = Get-ChildItem -Path $sdk -Filter signtool.exe -Recurse | Where-Object { $_.FullName -match '\\x64\\signtool\.exe$' } | Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $signtool) { throw 'Windows SDK SignTool missing' }
+          $seven = Join-Path $env:ProgramFiles '7-Zip\7z.exe'
+          if (-not (Test-Path -LiteralPath $seven)) { throw '7-Zip missing' }
+          $extracted = Join-Path $work 'extracted'
+          & $seven x -y "-o$extracted" $setup | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'NSIS extraction failed' }
+          $files = @(Get-ChildItem -LiteralPath $extracted -Recurse -File | Where-Object { $_.Extension -in @('.exe','.dll') })
+          if ($files.Count -ne 8) { throw "Unexpected PE count: $($files.Count)" }
+          $seen = @{}
+          $results = @()
+          foreach ($file in @((Get-Item -LiteralPath $setup)) + $files) {
+            $hash = (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+            if ($file.FullName -eq $setup) { $role = 'installer'; if ($hash -ne $env:SETUP_SHA256) { throw 'Setup changed' } }
+            else {
+              if (-not $manifest.ContainsKey($hash) -or $seen.ContainsKey($hash)) { throw 'Unrecognized or duplicate payload' }
+              $seen[$hash] = $true
+              $role = [string]$manifest[$hash].role
+            }
+            $signature = Get-AuthenticodeSignature -LiteralPath $file.FullName
+            if ($signature.Status -ne 'Valid') { throw "WinVerifyTrust failed for ${role}: $($signature.Status)" }
+            if ($signature.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName, $false) -ne 'Luiz Laffey Productions') { throw 'Publisher mismatch' }
+            if ($null -eq $signature.TimeStamperCertificate) { throw 'Timestamp certificate absent' }
+            & $signtool.FullName verify /pa /all /v /tw $file.FullName
+            if ($LASTEXITCODE -ne 0) { throw "SignTool verification failed for $role" }
+            $results += @{role=$role;sha256=$hash;status=[string]$signature.Status;publisher=$signature.SignerCertificate.Subject;signerThumbprint=$signature.SignerCertificate.Thumbprint;timestampSubject=$signature.TimeStamperCertificate.Subject}
+          }
+          if ($seen.Count -ne 8) { throw 'Incomplete payload verification' }
+          $tampered = [IO.File]::ReadAllBytes($setup)
+          $pe = [BitConverter]::ToInt32($tampered,60)
+          $optionalSize = [BitConverter]::ToUInt16($tampered,$pe+20)
+          $rawStart = [BitConverter]::ToInt32($tampered,$pe+24+$optionalSize+20)
+          if ($rawStart -le 0 -or $rawStart -ge $tampered.Length) { throw 'Invalid test payload offset' }
+          $tampered[$rawStart] = $tampered[$rawStart] -bxor 1
+          $bad = Join-Path $work 'tampered-NEVER-EXECUTE.exe'
+          [IO.File]::WriteAllBytes($bad,$tampered)
+          $badSignature = Get-AuthenticodeSignature -LiteralPath $bad
+          if ($badSignature.Status -eq 'Valid') { throw 'Tamper negative control was accepted' }
+          $result = @{repository=$repo;releaseId=$env:RELEASE_ID;assetId=$env:ASSET_ID;zipSha256=$env:ZIP_SHA256;setupSha256=$env:SETUP_SHA256;windowsTrustVerified=$true;timestampVerified=$true;publisherVerified=$true;peCount=$results.Count;tamperRejected=$true;tamperStatus=[string]$badSignature.Status;installerExecuted=$false;appExecuted=$false;published=$false;files=$results;utc=[DateTime]::UtcNow.ToString('o')}
+          $json = $result | ConvertTo-Json -Depth 10 -Compress
+          Write-Output "STUDIOPRO_WINDOWS_VERIFICATION_RESULT=$json"
+          'Windows Authenticode verification passed for installer and eight extracted PE payloads. No installer or app was executed.' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
