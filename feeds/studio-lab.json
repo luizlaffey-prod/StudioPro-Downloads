@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.75",
-  "release_id": "35BW",
-  "notes": "StudioPro 35BW — direção editorial por programa\n\nO programa pode orientar assuntos e proximidade com o ouvinte, preservando a personalidade e o idioma do locutor escalado. Orientações podem acompanhar a troca de locutor sem alterar seu perfil fora do programa.\n\nO Remote Manager 0.3.80 acrescenta Direção editorial do programa na Grade musical. Notas antigas permanecem notas. Em branco, mantém a orientação habitual; uma limpeza explícita remove a direção. O StudioPro preserva a orientação quando um editor antigo omite o campo.\n\nA música, as regras de frequência/duração, as curiosidades verificadas, os comerciais, boletins, cabeças de hora e a mixagem mantêm seus contratos. Reflexões e perguntas são opcionais e não autorizam inventar letras, fatos ou mensagens de ouvintes.\n\nLimites: o caminho legado de contingência mantém uma passagem genérica segura se o gerador editorial principal não estiver disponível; não recebe instruções truncadas. Não houve teste Windows ou escuta desta versão. Publicar não confirma adoção nem aplicação da direção à emissora.\n\nMac com assinatura ad-hoc, sem notarização/Developer ID; Windows sem Authenticode. Assinaturas do atualizador verificadas separadamente.",
-  "pub_date": "2026-12-09T02:22:54Z",
+  "version": "0.1.0-alpha.35.76",
+  "release_id": "35BX",
+  "notes": "StudioPro 35BX — recuperação editorial e assinatura Windows\n\nCorrige a distinção entre a identificação obrigatória da emissora e o uso opcional do slogan, para evitar rejeitar uma locução válida por repetição de slogan.\n\nQuando o AURA devolve uma recusa confirmada por ausência de notícias novas antes de gerar a voz, faz uma única tentativa limitada de nova pesquisa dentro da ocorrência original. Isso não autoriza repetir notícia vencida nem garante pauta nova. Os avisos operacionais explicam o motivo real.\n\nA mixagem, cabeças de hora, comerciais, rotação, configurações e módulos permanecem preservados.\n\nWindows: aplicativo, componentes, desinstalador e instalador assinados com Azure Artifact Signing para Luiz Laffey Productions, com carimbo de tempo. SignTool e WinVerifyTrust aprovaram os nove arquivos extraídos do pacote exato em executor Windows isolado. Nenhum instalador ou aplicativo foi executado nessa verificação.\n\nMac: assinatura ad-hoc, sem Developer ID/notarização. As assinaturas do atualizador são verificadas separadamente das assinaturas do sistema operacional.\n\nLimites: os testes locais passaram com duas falhas de tradução já existentes na base e nenhuma falha nova por nome. Não houve novo teste de interface nativa, geração TTS real, escuta, aceite operacional Windows ou confirmação no ar. Publicar não prova adoção pela estação nem sucesso de notícias/locuções no ar.\n\nRollback preservado:35BW/0.1.0-alpha.35.75.",
+  "pub_date": "2026-12-10T01:51:58Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.75/StudioPro-AI-Lab_0.1.0-alpha.35.75_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDJITmRBSUFqWFZkTU15bldZWWk1VUNJL0JWMGpXMmN6TzNFSWY3cEdKVTBGQ2ZSb25US1RnTGdUbjJPZGpZQTVSdmlCNFpFcm5mcm1Sc2FhWmdqcXdnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzgyOTAyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43NV9hYXJjaDY0LmFwcC50YXIuZ3oKUmwyTGtFUDF2aExKRGZ5eGE1OGk0ZnNPK0NBUjZFbTRGeVBPVFI4ZDY0SXJCZUhWVW5RMk5WbmRpRUdLMHd2LzUzdDNFUHo4ZmtEUGFCbnlJbko5QXc9PQo=",
-      "sha256": "a82136c9b705db86ae2e50dc3131623d90f7b8ea4f538d0c78acc53390670bfa",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.75_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.76/StudioPro-AI-Lab_0.1.0-alpha.35.76_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDZIUmx4eElkdFQvUTVNclhvNmpwd1BER0xiV0gwak1KL2hLWWdmTlRKSG1mY0M0b2UvaDhKcGYvRUJuMGxaSmJpSGpHN25jT2pHNW56dHMxVGtzWUFzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODY2ODg2CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43Nl9hYXJjaDY0LmFwcC50YXIuZ3oKbEpGYmtPUDRQR2Zrc0pxK3pDbFBYR055Sk5KNEZRbFFDVmdxSDhmeFJvNE13OFA0Rk5JSFRFNFByYWFwdmwyNnZlMXZGMTN0QjQ3RS9pRTBLODk0RHc9PQo=",
+      "sha256": "20767af11cca53df65ee5f736bdeaf134f4c4ec8a11da1a03782a9a7185baf13",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.76_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.75/StudioPro-AI-Lab_0.1.0-alpha.35.75_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDRhTVFSdUI1UDlRcU0wanRnOVk2dXpYdkF3bCtCZjdiczJWWXl6QlZnVGs5cVd0enRUanZSU0F4azV3K21iMnQ5ZjlhUHVGeE4xd2dBTDUzVVo5dWdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NzgyOTAzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43NV94NjQtc2V0dXAubnNpcy56aXAKU1ZHNHBERWpnN091SHdHMFY0L0NRWC9hZ053M2c5dlUzRGw4cUEwRXl5ZWJlNmExUUJseDFhWFZKc0pBWGJQSG91YU4xTkZrV3JCY1l3c3JrenpnQkE9PQo=",
-      "sha256": "17e712d6d348c3f5e85b1c50f41106d94e9d9cb9a663432e4818dd4589be5c9d",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.75_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.76/StudioPro-AI-Lab_0.1.0-alpha.35.76_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUCsrTDhtbUh3b1BlYTEwL2FxRjBWRFdjam84b0hVUFpyZXNVTnNlazVTR3J1KzFmRDNsNlYydDA4bTQxYnREZm9SOU05Ny8rSHc3WVhVWXFLaWl3c1FNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODY2ODg2CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS43Nl94NjQtc2V0dXAubnNpcy56aXAKN1ErN21vNmtKOWZQQytXbGJvai9CUHNJdFlXU05DSllleDg1bjZ0aDQ3M3ZhUnhqSG04SXdKS2l3VEs4d3RFT1krUEE0dEYyNG5PMWFIL0VSek1hRHc9PQo=",
+      "sha256": "da217242cb8721ef082a45fa9a236864c904e076dc480ad4ace07a4addb89cb1",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.76_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-09T02:23:28.645793Z"
+  "build_date": "2026-12-10T01:52:10.920972Z"
 }
