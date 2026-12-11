@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.80",
-  "release_id": "35CB",
-  "notes": "Correções de mixagem, enchimento e locuções.\n\n- Corrige um estado de deck já liberado que podia impedir a preparação da próxima entrada e bloquear locuções automáticas.\n- O enchimento passa a respeitar o programa do horário em que a música entra, sem trazer a vinheta e o contexto de um programa futuro.\n- Nas passagens comuns, músicas e vinhetas entram no ganho programado desde o primeiro instante; o lado que sai faz a mixagem.\n- Locuções continuam sem fade-in ou fade-out. O duck da música sob a voz e a assinatura completa da cabeça de hora ficam preservados.\n- Consultas de contexto ficam limitadas a cada planejamento, reduzindo trabalho repetido na preparação da fila.\n\nA escuta e a validação operacional no Windows serão feitas depois da atualização normal. Esta publicação não força instalação nem reinício da rádio. Não inclui mudanças de programação, Remote Manager ou outros módulos.",
-  "pub_date": "2026-12-11T00:25:03Z",
+  "version": "0.1.0-alpha.35.81",
+  "release_id": "35CC",
+  "notes": "## StudioPro35CC\n\n- AutoCue automático deixa programas prontos protegidos fora da análise, mesmo quando aparecem como música no catálogo legado. O limite20min/512MiB continua; exclusões esperadas ficam no registro, sem falso alerta de falha. Análise manual e reprodução integral preservadas.\n- Contabilização comercial consegue recuperar cópias danificadas dos contadores a partir de um journal válido, preservando os bytes originais antes de substituir qualquer cópia. Cada etapa tem conferência; falhas de acesso, conflitos ou ausência de fonte confiável continuam bloqueando com motivo explícito.\n- O aviso de armazenamento só é reconhecido como recuperado após confirmar os comprovantes e limpar as pendências duravelmente. Outra falha ativa mantém o aviso.\n- Comprovantes recuperados de dias anteriores aumentam o total e preservam o contador de hoje; horários originais e proteção contra dupla contagem permanecem.\n- A central passa a mostrar etapa e classe do bloqueio comercial sem dados de conteúdo.\n\nLimites: a causa inicial da fila antiga na estação não está comprovada. A recuperação depende de journal e comprovantes válidos; esta versão não apaga registros, não inventa contadores e não muda o limite de1.000pendências. Se o bloqueio for quota física ou outra recusa persistente, ele permanece visível com diagnóstico específico. Não há confirmação de drenagem no Windows ou escuta no ar nesta publicação. FormatoWALv1 mantido para compatibilidade com35CB. Não houve alteração de grade, mixer, regras comerciais ou outros módulos.\n\nRollback:35CB/0.1.0-alpha.35.80 permanece disponível. Nenhuma instalação ou reinício forçado da rádio é feito por esta publicação.",
+  "pub_date": "2026-12-11T03:27:43Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.80/StudioPro-AI-Lab_0.1.0-alpha.35.80_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDA1VFZWY0JxTDVTTTRKcXVaRDl3QUFkRFBKN2FBVHVJM1NXNi9LbHExSWl2cEJlb0Nrd0pBODk1QnprOUE5L25rcFByb3NZdkxjVjRYQTR4RlFSU0FVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTQ4NjUzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44MF9hYXJjaDY0LmFwcC50YXIuZ3oKSm5GcWR6UE5kZWNjSEU1dm1adnBrVG4zY0VlcHNwUEJsVmtlaEY3eFl1MHZHVUhOMVNFbnNIUzhpQmpFMk1iVXRVbEJ2Um1GaytMbFZjWllkZHdBREE9PQo=",
-      "sha256": "15147efb76a3a77705dc15d92129a677e704f014d14f80f88365b00fd301d6e6",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.80_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.81/StudioPro-AI-Lab_0.1.0-alpha.35.81_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHhLcjZ1NGVOZFBVaElLNmZYeXUyS2lUMEYwUjZ0NEJERDRTZ01GaHIyZ3hMQ1kyQXhJWVIyMVRWQ0JMV0NMMEZCa05lMVJRSXVTNVlTVjBFeU9mcUE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTU5NTAzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44MV9hYXJjaDY0LmFwcC50YXIuZ3oKN240WDNERjIvOVVkMzZqOFVqQnpJQStyWGZzcTNtcWM3eWZsT0xrWGRqVWFFdndDWFNiSjFhZnRnSk9pMi9veEM3cENPNW9xVGsrbU5xTmdwT0xjRFE9PQo=",
+      "sha256": "82198732543a6b7ca316382469e02792335caedebe5287956a0ea5ab27e19183",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.81_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.80/StudioPro-AI-Lab_0.1.0-alpha.35.80_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHpxSUNwWEROS3piRzFZY3RyQU84TVRKcldQaWIwWk1mTE5mU2NhQ1JXMFQrS2N4ZHhPaTcvSlg4R1BUaTJHckZ2NlFXelZzWmdtUzZhREc2UnRTK0E4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTQ4NjUzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44MF94NjQtc2V0dXAubnNpcy56aXAKRUtQTEduQjhQS0prTk5hOWNSTlQzRmM5d2xjZTR3VjVJeiswenFjUDAwOU9SNC9HMjJMcytRUC9TZG43ZlgyaXBLdEtFUXU2b2NMbUE0am1VSHJ0QlE9PQo=",
-      "sha256": "48de59e0f1e1b397acec840020d246cda6d10dfa21f1981508a155fae74ef1a6",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.80_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.81/StudioPro-AI-Lab_0.1.0-alpha.35.81_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHo2cmFJdlFsdkxlUWVWODhoa0cxMlRmN2U3TzZac3JkdEF6YlBBMWlRenVsWkc4K3Rab3VpNlJaQ1l4czJRV2x5L0VZbk1UTU5sNjhOa3lzVFpiNXd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTU5NTAzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44MV94NjQtc2V0dXAubnNpcy56aXAKRllRaEwzZ3J1N3JtM2t1am8yQnR1OE9aY2NyUXE2U2FqM3BKMkdTd0daK3FDdy9mRkl2S0IzekM1WmF2NlQ4NE9JMVRtOUg2cXBqNzA4NkNYbmMvQ1E9PQo=",
+      "sha256": "be4fcb1dcaf421cd8c898299ac4d3f40a3b2f868f960186f631e3e06c2505630",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.81_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-11T00:25:15.344296Z"
+  "build_date": "2026-12-11T03:28:45.662497Z"
 }
