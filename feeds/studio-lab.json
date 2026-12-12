@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.81",
-  "release_id": "35CC",
-  "notes": "## StudioPro35CC\n\n- AutoCue automático deixa programas prontos protegidos fora da análise, mesmo quando aparecem como música no catálogo legado. O limite20min/512MiB continua; exclusões esperadas ficam no registro, sem falso alerta de falha. Análise manual e reprodução integral preservadas.\n- Contabilização comercial consegue recuperar cópias danificadas dos contadores a partir de um journal válido, preservando os bytes originais antes de substituir qualquer cópia. Cada etapa tem conferência; falhas de acesso, conflitos ou ausência de fonte confiável continuam bloqueando com motivo explícito.\n- O aviso de armazenamento só é reconhecido como recuperado após confirmar os comprovantes e limpar as pendências duravelmente. Outra falha ativa mantém o aviso.\n- Comprovantes recuperados de dias anteriores aumentam o total e preservam o contador de hoje; horários originais e proteção contra dupla contagem permanecem.\n- A central passa a mostrar etapa e classe do bloqueio comercial sem dados de conteúdo.\n\nLimites: a causa inicial da fila antiga na estação não está comprovada. A recuperação depende de journal e comprovantes válidos; esta versão não apaga registros, não inventa contadores e não muda o limite de1.000pendências. Se o bloqueio for quota física ou outra recusa persistente, ele permanece visível com diagnóstico específico. Não há confirmação de drenagem no Windows ou escuta no ar nesta publicação. FormatoWALv1 mantido para compatibilidade com35CB. Não houve alteração de grade, mixer, regras comerciais ou outros módulos.\n\nRollback:35CB/0.1.0-alpha.35.80 permanece disponível. Nenhuma instalação ou reinício forçado da rádio é feito por esta publicação.",
-  "pub_date": "2026-12-11T03:27:43Z",
+  "version": "0.1.0-alpha.35.82",
+  "release_id": "35CD",
+  "notes": "StudioPro 35CD\n\nTom da locução opcional em cinco níveis, com padrão da emissora, herança e escolha por locutor. Emissoras existentes continuam como antes até uma escolha explícita. Notícias, alertas, comerciais aprovados e aberturas ficam fora. Sem alteração de voz, volume, mixagem, fades ou programação.",
+  "pub_date": "2026-12-12T05:14:57Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.81/StudioPro-AI-Lab_0.1.0-alpha.35.81_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHhLcjZ1NGVOZFBVaElLNmZYeXUyS2lUMEYwUjZ0NEJERDRTZ01GaHIyZ3hMQ1kyQXhJWVIyMVRWQ0JMV0NMMEZCa05lMVJRSXVTNVlTVjBFeU9mcUE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTU5NTAzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44MV9hYXJjaDY0LmFwcC50YXIuZ3oKN240WDNERjIvOVVkMzZqOFVqQnpJQStyWGZzcTNtcWM3eWZsT0xrWGRqVWFFdndDWFNiSjFhZnRnSk9pMi9veEM3cENPNW9xVGsrbU5xTmdwT0xjRFE9PQo=",
-      "sha256": "82198732543a6b7ca316382469e02792335caedebe5287956a0ea5ab27e19183",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.81_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.82/StudioPro-AI-Lab_0.1.0-alpha.35.82_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDMzYjVzbHJHZGNxRHkvV3lUVUZLUGZ3L0VxZnBkUHBUaXlGYVpQUTJEWlM0ZnAyNEMwV1ZDdkZaVTFGK1Q0TnhlSWxoZFhBc284dXNZNWpiZ2ZkU0FRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDUyNDYwCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44Ml9hYXJjaDY0LmFwcC50YXIuZ3oKeTlFdHVQU1EyZmYxMFFpQTNpQS9LOHZiUGwyTHF4blhwM2hwbG1BZElRSWFFb1dFUDJBSGtTdEFKQ1V4cnlXSXNHdENGQXB3SmtCNCs2VVBZN0NmQmc9PQo=",
+      "sha256": "0131c03fd933f084ebeb2a5c0679e33d38fa84c15004aee8450e2ea715dc8189",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.82_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.81/StudioPro-AI-Lab_0.1.0-alpha.35.81_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHo2cmFJdlFsdkxlUWVWODhoa0cxMlRmN2U3TzZac3JkdEF6YlBBMWlRenVsWkc4K3Rab3VpNlJaQ1l4czJRV2x5L0VZbk1UTU5sNjhOa3lzVFpiNXd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2OTU5NTAzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44MV94NjQtc2V0dXAubnNpcy56aXAKRllRaEwzZ3J1N3JtM2t1am8yQnR1OE9aY2NyUXE2U2FqM3BKMkdTd0daK3FDdy9mRkl2S0IzekM1WmF2NlQ4NE9JMVRtOUg2cXBqNzA4NkNYbmMvQ1E9PQo=",
-      "sha256": "be4fcb1dcaf421cd8c898299ac4d3f40a3b2f868f960186f631e3e06c2505630",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.81_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.82/StudioPro-AI-Lab_0.1.0-alpha.35.82_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDhJYThUUDl3RVJTVTNTSmMzQzE2WGdId2k2Z244UWcyNWJnMzlXNXVuNFN0Z2tZamxaU1E0TnR2VnE0Wng0cHU4Q0JMRXJYWVNJR2pjUVJyS3l5V0FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MDUyNDYxCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44Ml94NjQtc2V0dXAubnNpcy56aXAKc1I0U200QmYxTnprWjRTaytZZWRtWVNQUW80dlJiMXJOa3cwNThYOUpDWTRUbk11MWpGc3JER0VOanZDM2VJSC93Z2NTUU9MVVVzMWFRUmtlbHhVQWc9PQo=",
+      "sha256": "0d77471b677df6440c31b0d62ad9fa9a3f2ea6b47c2920bd4357f12849c7abee",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.82_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-11T03:28:45.662497Z"
+  "build_date": "2026-12-12T05:15:09.061826Z"
 }
