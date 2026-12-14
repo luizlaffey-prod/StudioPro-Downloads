@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.84",
-  "release_id": "35CF",
-  "notes": "Locução pelo escritor oficial com o tom efetivo, preparo antecipado e recuperação quando a próxima música muda; pesquisa opcional respeita a janela da fala. A/B real dispensado; avaliação no ar pendente.",
-  "pub_date": "2026-12-14T03:51:07Z",
+  "version": "0.1.0-alpha.35.85",
+  "release_id": "35CG",
+  "notes": "StudioPro 35CG — cabeça de hora e emenda\n\nA cabeça de hora passa a priorizar boas-vindas e o convite para continuar por mais uma hora, com redação variada conforme o locutor e a emissora. Hora do topo, temperatura e primeira música são opcionais; faixa anterior e curiosidade verificada entram apenas quando houver dado seguro e espaço.\n\nA emenda da vinheta de saída comercial para trilha/voz da cabeça usa o timing compatível do perfil MIX válido, preservando entradas no ganho programado e assinatura inteira. As funções e curvas do mix musical/comercial não foram reescritas.\n\nValidações adicionais rejeitam memória editorial persistida corrompida e impedem que uma vinheta longa estenda a validade factual de uma fala ainda não iniciada.\n\nLimites: sem perfil válido permanece o fallback anterior; áudio não pronto a tempo ainda pode causar gap. O caso offline medido usa tons sintéticos, não prova acústica no ar. Não houve geração real de escritor/TTS, teste de reprodução no Windows nem escuta humana desta versão. Luiz autorizou publicar para observar depois. Mac segue assinatura ad-hoc, sem Developer ID/notarização; Windows exige Azure Authenticode verificado. Assinatura do atualizador é verificada separadamente.\n\nNão instala ou reinicia a rádio por comando desta publicação. A oferta segue o atualizador habitual. Publicação não confirma adoção nem resultado ouvido.\n\nRollback: StudioPro 35CF / 0.1.0-alpha.35.84.",
+  "pub_date": "2026-12-14T21:22:23Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.84/StudioPro-AI-Lab_0.1.0-alpha.35.84_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDdMcy8wWHk5c2kvbnJXL0F1bm1MSU0ybEFFZTRoZGl1RHRhN3VtNHlBc2MwK2NjOTFiRUo2WmZLYXRJa05RbzNiNVpRamVtdDVNWXJ3c3VzVDNBY2d3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjIwMjA1CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44NF9hYXJjaDY0LmFwcC50YXIuZ3oKSFNRZ2g5RUZpZUtLVFZNSXVvVUQwejg5ckM3SllLMTQ2MVgwazl6TTlCKy9lTmhSbFAwYjhuZmJLajhWQ014UDlMa2p6NHVESWNvQjY2c2ZoUHFmQlE9PQo=",
-      "sha256": "d88a353e7ed77b8ced4af55700199cc174dba20fd63e68c551310c89b6231f25",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.84_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.85/StudioPro-AI-Lab_0.1.0-alpha.35.85_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDM1VVo5Rk53RzV6QmlMc1dzZ0pLbEJsOTVWeGtXOFNZTURmUlNQTndzL0xKVFZNRFUra1l2cHBFYUh1NEdLQ2VDZ1A5OHFhTFppOHd1Zy9Ed0pRSVFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjgzMjkwCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44NV9hYXJjaDY0LmFwcC50YXIuZ3oKNTJPbzJrcTlGc2I4alZLb0JzbzY2NXkzOXNxTWZLZlZGellnQnZuUk5RUTE2bEgwQ3gyMVhaTm9Fb2pKSklvZHIxMTNzcXY3L1d5bTVzOHcvcUk3QXc9PQo=",
+      "sha256": "365c0d49f4680074a3b00e15ed2fdd7abd9b12b161f203a2fe2ee6ddb79a75e1",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.85_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.84/StudioPro-AI-Lab_0.1.0-alpha.35.84_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDcrZGlQdHgrejVGdy9CUXRPMFZMQjNZYU0ySHJHbmtPa1QwV2xUZjYrZHlDV0ZtM3BLSnIxSXhWK29lOGtmNkt1NGJBZE90Ny96NkxmNTFBMjJPMlE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjIwMjA1CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44NF94NjQtc2V0dXAubnNpcy56aXAKTnlJcVBiM3ZVZ0hpQmRQM3p3YXphUnRJMWxmR3Vldkd3Uk95UzNqVW9SOFBpeVM4TnIxVzlGcnJwMGJJQzZ6WW0xK3dwZCtGNWp6MmtmSDQ3RFc5REE9PQo=",
-      "sha256": "7349b51c26f27106d37d3c8b39720fb07cafd4cf021c600b060f96067372bc91",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.84_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.85/StudioPro-AI-Lab_0.1.0-alpha.35.85_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDAxVG9Hd1lzVGZnM0JPeWxvM080b285eU9YTmQzQXdXcmdVM1ZYSUt0U2dXbEJJdFpFM3JzS0RTZExqTUd3bXZ4NEZrVVBTVEZGb1RYNGlLNEZpMVFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjgzMjkxCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44NV94NjQtc2V0dXAubnNpcy56aXAKWmZpdDhIc3JRb3JVVzNhMWloU1JnODJOSWNGeGI5Vmw2eTN1QjllSGxGNFNIU0lGWnhENE8rWXhvSE4yeGQxejdnbExZR2hWUGRBSm8xMnRFTlRYQlE9PQo=",
+      "sha256": "5757711f525ab77318484b50ff3da20ce43613555d91e9815a90c70bf176f87e",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.85_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-14T03:51:19.001908Z"
+  "build_date": "2026-12-14T21:22:34.911488Z"
 }
