@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.88",
-  "release_id": "35CJ",
-  "notes": "# StudioPro 35CJ — instruções editoriais opcionais\n\nNovo campo por emissora em Regras de voz → O que fala → Instruções editoriais da emissora. Ele orienta somente a escrita das locuções automáticas entre músicas.\n\n- Vem vazio. Vazio mantém o comportamento anterior; o exemplo não é salvo automaticamente.\n- Respeita a personalidade e as preferências do locutor, o tom escolhido, o idioma, as curiosidades verificadas e os limites de tempo.\n- Boletins, promoções, cabeça de hora, comerciais e mixagem permanecem fora dessa direção. A correção de sobreposição da 35CI foi preservada.\n- Configurações antigas que omitem o campo preservam o valor existente. Limpar o campo desativa a direção.\n\n**Instale também Remote Manager 0.3.85 para usar o recurso.** Um StudioPro anterior pode conservar o campo sem aplicá-lo na escrita. Esta distribuição é manual: nenhum feed automático foi promovido e nenhuma rádio foi instalada, atualizada ou reiniciada por esta publicação.\n\nValidação automatizada, fonte/artefatos e assinaturas verificáveis no relatório. Studio: 1092 testes aprovados e seis falhas também reproduzidas na base; Remote: 24 testes de UI/transporte/tom aprovados e 22/25 scripts legados, com os mesmos três problemas de base/runner. Nenhuma falha nova nos conjuntos comparados. Não houve geração paga, teste do aplicativo no Windows ou nova escuta nativa; a validação editorial real fica para o ar após a instalação autorizada pelo usuário.\n\nWindows x64: assinatura Authenticode, publicador e timestamp verificados pelo procedimento nativo antes da publicação. Mac Apple Silicon: assinatura ad-hoc, sem Developer ID e sem notarização.\n\nRollback: https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/tag/studio-0.1.0-alpha.35.87",
-  "pub_date": "2026-12-16T02:36:59Z",
+  "version": "0.1.0-alpha.35.89",
+  "release_id": "35CK",
+  "notes": "Corrige a falta de forma de onda no No ar após o lote global do AutoCue em faixas com MIX manual ou legado. O lote preenche picos ausentes e preserva os marcadores e as tags dessas faixas.\n\nRollback: StudioPro 35CJ (0.1.0-alpha.35.88).",
+  "pub_date": "2026-12-16T22:17:36Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.88/StudioPro-AI-Lab_0.1.0-alpha.35.88_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDBJQ1BvMmhmeUNLWnRvNnhqQmQ5eXJ5eXFVSENlaDVLdEZqUGdvRjh1dmZ5RTVpUDRvQW1mRHdndDFoM05MZ3FkU3oxVk5taUJVcjM0bWc4eDN4WWd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mzg4Mjg5CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44OF9hYXJjaDY0LmFwcC50YXIuZ3oKN0RybzJtdnFoeWxsS1FaWGlTL3hySnRIVTAvbVowbUpCVVlmYkN0QlNmbUEzbDJPZ1d5R09sSTBzUG8xYzdPVkRKZktWa1M5M2hOWGVXc09IVFNuQUE9PQo=",
-      "sha256": "1c0d548f07705bf6861f3f6b5082ad6b6a6697b9f152c494a69f713a9190d539",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.88_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.89/StudioPro-AI-Lab_0.1.0-alpha.35.89_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUCtyQklvTHg1WWdQbjRhd1dZbHZhbENyMDFwcUo3SXl4UGRTUFpnYXovb3c4bkJkWGJYSDhHNzA2L0FscFg2L3pvcnlDbUtmcDFqeW1wRUZ3SzNubVEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDU3NDQ4CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44OV9hYXJjaDY0LmFwcC50YXIuZ3oKVGlJMngvTjZJS0ltcERXVm8wcEYxWDZrNSt4M0dSaUxBdENpNEtudnRuMWJyWFJ3Q09SREtIcmxSWjB4Mzl5S3kwQVg0SjdPM2FyWElGNitxcG9LQ2c9PQo=",
+      "sha256": "fd9047cf855af298dad1fe0aeb363b0f034bf8ec39217eee45647bf7e69bbff7",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.89_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.88/StudioPro-AI-Lab_0.1.0-alpha.35.88_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDB1SE51OVlaN0JhaWNpQVFCdVR0dnNOZHdUYjJPMHdrNkYrNjVvRVh4SENSTGRtaXhPUGIzck1oTzcybUR1WGFEU244K0NnUzlxMVBBUnBKWGtlMFEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3Mzg4MjkwCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44OF94NjQtc2V0dXAubnNpcy56aXAKdVFzemIwVi82MTd1RTRjL0NCYUNjbmZPRzVNWk5YaC9PSjEyQkl2SThubGgvbTBZMHpMdHhFN2pDNVpNR3U4UG5UQkN0eTA3Y0x6SndROWMvZWFXQXc9PQo=",
-      "sha256": "9eb2b1660f5441b270bbfbde48555eac40e8cc0e8c107c3a001dbb11c86bfbf8",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.88_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.89/StudioPro-AI-Lab_0.1.0-alpha.35.89_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUC9MWFF2cjd6ei8vSE1MSTBXQ1ZSUjBmSFFXS0ZVeHZQNmJ0ckRINHJwcnY5UW5TdFpLamkrQSsrVVRtakRqbFlqVnd2TFVueEJzNEcrWjBYb3ZBUFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDU3NDQ4CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44OV94NjQtc2V0dXAubnNpcy56aXAKcmU4RTJVUnVZeDJNc2dLZGgxY1NCUElHUTRPUDJqMGtSUWRPZGtYTWtPZ28zK3V5eVdGa2cwYWVwMGdPb0VjTTVJSEkxRWovY1RDMGdsZzR5OXY5RFE9PQo=",
+      "sha256": "0d8bff2f0da2781b269934dd9c98d1659118e58da19bbe7b65e92977af3659ec",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.89_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-16T02:37:25.206675Z"
+  "build_date": "2026-12-16T22:17:38.647635Z"
 }
