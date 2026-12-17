@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.89",
-  "release_id": "35CK",
-  "notes": "Corrige a falta de forma de onda no No ar após o lote global do AutoCue em faixas com MIX manual ou legado. O lote preenche picos ausentes e preserva os marcadores e as tags dessas faixas.\n\nRollback: StudioPro 35CJ (0.1.0-alpha.35.88).",
-  "pub_date": "2026-12-16T22:17:36Z",
+  "version": "0.1.0-alpha.35.90",
+  "release_id": "35CL",
+  "notes": "Separa as vozes na troca de turno. Quem sai chama o intervalo e quem entra assume a cabeça de hora. A conversa de duas vozes só entra quando cabe antes do intervalo, com a chamada simples disponível. A emenda direta da vinheta para a cabeça aproveita a cauda da vinheta e preserva a assinatura.\n\nRollback disponível na 35CK (0.1.0-alpha.35.89).",
+  "pub_date": "2026-12-17T06:24:09Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.89/StudioPro-AI-Lab_0.1.0-alpha.35.89_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUCtyQklvTHg1WWdQbjRhd1dZbHZhbENyMDFwcUo3SXl4UGRTUFpnYXovb3c4bkJkWGJYSDhHNzA2L0FscFg2L3pvcnlDbUtmcDFqeW1wRUZ3SzNubVEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDU3NDQ4CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44OV9hYXJjaDY0LmFwcC50YXIuZ3oKVGlJMngvTjZJS0ltcERXVm8wcEYxWDZrNSt4M0dSaUxBdENpNEtudnRuMWJyWFJ3Q09SREtIcmxSWjB4Mzl5S3kwQVg0SjdPM2FyWElGNitxcG9LQ2c9PQo=",
-      "sha256": "fd9047cf855af298dad1fe0aeb363b0f034bf8ec39217eee45647bf7e69bbff7",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.89_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.90/StudioPro-AI-Lab_0.1.0-alpha.35.90_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHdtZlJhN05MY2pjcWlrd0MzWS9vSnZ2ZWtkYnlNTjNWMzlpSnBWTVFiek1YbllBUmg2UjNUQkxjcXRXbGxxWFJNb29MalQzV0tNUTJOYUplY0tyNGdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDg4NjE3CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45MF9hYXJjaDY0LmFwcC50YXIuZ3oKRFF0OGRDVytIREloaDVkYUpkbGhxSEhBWHEyZkZ2ZExwaVNDRG5Rd2pPa0ZoRW1OamhaRndzU2NwNGJhZ3pnNXF0bDhuM0Z0aC9zb0szdFhJTjdiQ3c9PQo=",
+      "sha256": "abf8b743face711d32af6a1726bc568b1cbcf38215a94f211230a94e9253d709",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.90_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.89/StudioPro-AI-Lab_0.1.0-alpha.35.89_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUC9MWFF2cjd6ei8vSE1MSTBXQ1ZSUjBmSFFXS0ZVeHZQNmJ0ckRINHJwcnY5UW5TdFpLamkrQSsrVVRtakRqbFlqVnd2TFVueEJzNEcrWjBYb3ZBUFFFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDU3NDQ4CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS44OV94NjQtc2V0dXAubnNpcy56aXAKcmU4RTJVUnVZeDJNc2dLZGgxY1NCUElHUTRPUDJqMGtSUWRPZGtYTWtPZ28zK3V5eVdGa2cwYWVwMGdPb0VjTTVJSEkxRWovY1RDMGdsZzR5OXY5RFE9PQo=",
-      "sha256": "0d8bff2f0da2781b269934dd9c98d1659118e58da19bbe7b65e92977af3659ec",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.89_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.90/StudioPro-AI-Lab_0.1.0-alpha.35.90_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUCt2TkduTHdRamVlb2hPc0REQ3JzTFdSZjRNRnkxbnRCcUF4dldYMGpkQnNqRGZoRXAwT2JPZEkxR2E3K2FVdDg4d0I3TGVIUFZrMGhSMm9xRkdDTkEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NDg4NjE3CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45MF94NjQtc2V0dXAubnNpcy56aXAKWlZOWDFEakNCV1Fsa21MNGVBOWxKUmhHSjV4d2lIOVI5ei9qbkpEcms3VVRPeWM2NmgrcC93enJDV2MyeS9VaHYvSWFyUFNYd0p5VE5wU3NBSWNvRHc9PQo=",
+      "sha256": "cdaef9a42719ee85fae046db19b0e5ee29160c12d8a4ca41b38e129013aad73f",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.90_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-16T22:17:38.647635Z"
+  "build_date": "2026-12-17T06:24:11.825741Z"
 }
