@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.93",
-  "release_id": "35CO",
-  "notes": "A abertura da hora cheia preserva a identidade do intervalo mesmo quando o horário na fila muda e usa a faixa realmente enfileirada depois do comercial. A voz de quem assume entra cheia sobre o rabicho marcado da vinheta.\n\nRollback disponível na 35CN (0.1.0-alpha.35.92).",
-  "pub_date": "2026-12-18T19:41:33Z",
+  "version": "0.1.0-alpha.35.94",
+  "release_id": "35CP",
+  "notes": "A cabeça de hora entra no nível configurado sobre a cauda da vinheta final. Sem ponto de MIX na vinheta, o retorno usa a sobreposição da primeira música dentro da janela da abertura.\n\nRollback disponível na 35CO (0.1.0-alpha.35.93).",
+  "pub_date": "2026-12-18T21:35:32Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.93/StudioPro-AI-Lab_0.1.0-alpha.35.93_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDJvNmZPbFgvSUxiVmxDOHdFSEl6YkVMVEVzcjgwb0tPRVFEVWtqc1BPOGd1S2VlK2xhMzZ4SGFNbThpT01kOFhCeHpKVXNoRXFTRktkbkQ0SDFhWEFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjIyODYzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45M19hYXJjaDY0LmFwcC50YXIuZ3oKckNDbHc3dG03Y3VWaTMybDFoU2pqTFUzVmhiaTU0NjdnVFdrMkF2REhaWEVWSGwveTZmOGpLOTlLWVI0UEJXRWNyOVhiLzJPeGJMZThuN05GZjZWQ1E9PQo=",
-      "sha256": "7b885ab1e974b535cdb90554f8b096a13009ed95dce6855e44fba2c5dde8ce8e",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.93_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.94/StudioPro-AI-Lab_0.1.0-alpha.35.94_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUC9MZHZKR0N6S0FFUFRoSE1lUnd3alN6VHUrSXJUVEhqWkd1dTJ3UmVseURCWDRFRnpTK2tFR0ZydUVqN3NIcUF1L0U3dm4zTGdLcGprY3FtU0RTV3dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjI5NzAyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45NF9hYXJjaDY0LmFwcC50YXIuZ3oKQ1h1QmtSd244b09jajg1VTdFT01rdllMNWhHZHV0OW13c0pJZS93SjhyQXNHSEJOdVhoWm8zNlNyV1NHK284eXNHeFdpM0ZoTXl2NXhLb0VzdGhpQ0E9PQo=",
+      "sha256": "a44789878b7da64d99fd3d25cddd995788bf069bc6e26f80c86a30e5d44f7d92",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.94_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.93/StudioPro-AI-Lab_0.1.0-alpha.35.93_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDlBSVZoL25UckdWRWRkL2xjand2NWJIRnhOUkREcE9lTmZTNHVWdFVhaXdUc2I0NDNrWUQ0Y3I4UHZrQVBrUzZ5dDJHczlyNm1qL09LakpqMlREZncwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjIyODY0CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45M194NjQtc2V0dXAubnNpcy56aXAKaW9ScjEvVjlRQVJyL0J5bE9Sc3M4ODJmQ0lGazUvaHU1L3ZmZ2RjK2M2MGVnMEFvZklTU2RVdlVoeXBOTGtsaVE0VEpqRStPSzlXR2xSeFlLUi9GQVE9PQo=",
-      "sha256": "56e23f87b8e079beaebd30308ed3551264cde2b1ebc034780b85a122c6f33ba6",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.93_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.94/StudioPro-AI-Lab_0.1.0-alpha.35.94_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDZzQUhGaTJ6NFQ2SXJqYmFlNS96a1JweWZnL2VhVzhKaDNTTWlpUFN3NDltN0lGZ2laZU1iV1VaOUdTWW01U3NNYjljL2ZWK2gyNDJOMnlodG9DMXdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjI5NzAzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45NF94NjQtc2V0dXAubnNpcy56aXAKZzJXdFYwSytuSGxWMTVmdXoxcmJiMnk3emtSd20wZ3Q0Mkw3NWpTRkQxMmVHTmdYZjlPbXIrRmJmb1YzS1dhbHE4L1F6WFVjU1dSV2wwcjE4WWFHQWc9PQo=",
+      "sha256": "d7264fc1a8fc9204630ba27ddcdcca74889950cd8205a743bc4774898607f5d9",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.94_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-18T19:42:01.267175Z"
+  "build_date": "2026-12-18T21:35:38.841923Z"
 }
