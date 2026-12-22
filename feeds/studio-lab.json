@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.94",
-  "release_id": "35CP",
-  "notes": "A cabeça de hora entra no nível configurado sobre a cauda da vinheta final. Sem ponto de MIX na vinheta, o retorno usa a sobreposição da primeira música dentro da janela da abertura.\n\nRollback disponível na 35CO (0.1.0-alpha.35.93).",
-  "pub_date": "2026-12-18T21:35:32Z",
+  "version": "0.1.0-alpha.35.95",
+  "release_id": "35CQ",
+  "notes": "A cabeça de hora fica com a voz do seu próprio bloco comercial, sem antecipar o locutor da hora seguinte. A abertura acompanha a troca de turno que pertence ao bloco.\n\nRollback disponível na 35CP (0.1.0-alpha.35.94).",
+  "pub_date": "2026-12-22T06:25:11Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.94/StudioPro-AI-Lab_0.1.0-alpha.35.94_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUC9MZHZKR0N6S0FFUFRoSE1lUnd3alN6VHUrSXJUVEhqWkd1dTJ3UmVseURCWDRFRnpTK2tFR0ZydUVqN3NIcUF1L0U3dm4zTGdLcGprY3FtU0RTV3dVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjI5NzAyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45NF9hYXJjaDY0LmFwcC50YXIuZ3oKQ1h1QmtSd244b09jajg1VTdFT01rdllMNWhHZHV0OW13c0pJZS93SjhyQXNHSEJOdVhoWm8zNlNyV1NHK284eXNHeFdpM0ZoTXl2NXhLb0VzdGhpQ0E9PQo=",
-      "sha256": "a44789878b7da64d99fd3d25cddd995788bf069bc6e26f80c86a30e5d44f7d92",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.94_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.95/StudioPro-AI-Lab_0.1.0-alpha.35.95_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDFZeGwvOFhnNzhPZ0hnVWxSREpsdE4vdFAxRTA5bXUxd3I4MHNvM0g3N2ZHNStVSDNVb3drYWZOY2xXZmhVa1RrYTk4UGJkR0R6RVc4dXpLdkRJNFFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTIwNjIyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45NV9hYXJjaDY0LmFwcC50YXIuZ3oKQmkrMHgxUm02TzdJMWNrQzdlbWtVUkw5NUREeG9PMTFnSU9KS01Tc01FVG5kZVNjdmxUOENuU0wvakJqZTE3RGk0Nmx6dXhHY2FwRnNEUUJhN0NZQmc9PQo=",
+      "sha256": "d0cac8fd3b0974808e31094543fb45baf854348b0f52771932a6d28cc7e4602e",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.95_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.94/StudioPro-AI-Lab_0.1.0-alpha.35.94_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDZzQUhGaTJ6NFQ2SXJqYmFlNS96a1JweWZnL2VhVzhKaDNTTWlpUFN3NDltN0lGZ2laZU1iV1VaOUdTWW01U3NNYjljL2ZWK2gyNDJOMnlodG9DMXdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3NjI5NzAzCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45NF94NjQtc2V0dXAubnNpcy56aXAKZzJXdFYwSytuSGxWMTVmdXoxcmJiMnk3emtSd20wZ3Q0Mkw3NWpTRkQxMmVHTmdYZjlPbXIrRmJmb1YzS1dhbHE4L1F6WFVjU1dSV2wwcjE4WWFHQWc9PQo=",
-      "sha256": "d7264fc1a8fc9204630ba27ddcdcca74889950cd8205a743bc4774898607f5d9",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.94_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.95/StudioPro-AI-Lab_0.1.0-alpha.35.95_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDVoQi9SMzBjclFoZlZWNDdtK01OV2dWZWtqWGhLQWZtZFZtSkwrUUc5aGZaWE1OL3plWDJYMnZOT1dQUmhGWVY0UnR2SExkakNncmRCeis5aVlMZGdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTIwNjIyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45NV94NjQtc2V0dXAubnNpcy56aXAKSzdMcWtYbkVHWmF6L0pPUEZRL1lMOXU4MGhrcWg1Mlg0eGgyTGI4UFIvZlNDYjR6K243Z0M5RG5OUUs3RUJPcE1XRzNuMGpTRjQyeHAzVHE0K2RxRFE9PQo=",
+      "sha256": "83a5c1782f353c5de30b934f13d7cbc1afc7614a46d82e2cd920a0f29160d4f8",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.95_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-18T21:35:38.841923Z"
+  "build_date": "2026-12-22T06:25:23.689183Z"
 }
