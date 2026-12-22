@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.95",
-  "release_id": "35CQ",
-  "notes": "A cabeça de hora fica com a voz do seu próprio bloco comercial, sem antecipar o locutor da hora seguinte. A abertura acompanha a troca de turno que pertence ao bloco.\n\nRollback disponível na 35CP (0.1.0-alpha.35.94).",
-  "pub_date": "2026-12-22T06:25:11Z",
+  "version": "0.1.0-alpha.35.96",
+  "release_id": "35CR",
+  "notes": "A vinheta de saída já em reprodução continua do ponto em que está. A cabeça de hora fica vinculada ao retorno do próprio bloco comercial.\n\nRollback disponível na 35CQ (0.1.0-alpha.35.95).",
+  "pub_date": "2026-12-22T17:30:58Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.95/StudioPro-AI-Lab_0.1.0-alpha.35.95_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDFZeGwvOFhnNzhPZ0hnVWxSREpsdE4vdFAxRTA5bXUxd3I4MHNvM0g3N2ZHNStVSDNVb3drYWZOY2xXZmhVa1RrYTk4UGJkR0R6RVc4dXpLdkRJNFFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTIwNjIyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45NV9hYXJjaDY0LmFwcC50YXIuZ3oKQmkrMHgxUm02TzdJMWNrQzdlbWtVUkw5NUREeG9PMTFnSU9KS01Tc01FVG5kZVNjdmxUOENuU0wvakJqZTE3RGk0Nmx6dXhHY2FwRnNEUUJhN0NZQmc9PQo=",
-      "sha256": "d0cac8fd3b0974808e31094543fb45baf854348b0f52771932a6d28cc7e4602e",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.95_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.96/StudioPro-AI-Lab_0.1.0-alpha.35.96_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDVoWXljaGNCTENnaWQzUGYvSGlCc2FlUDBORUpBcDNnQlRpVVJFTDd3M0dOYnRtSUdjdnNSanA1S0x1ZEh6cG1jbHlCaGZxNnJxV1NiK0JoUUxmZ0FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwNjM0CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45Nl9hYXJjaDY0LmFwcC50YXIuZ3oKV0VldWtCcjZLZnpiems5eGdZcFpyZzl4STYramZlcnVuVWtYSW5IU01rd0l4NUhzems4NmRBQ1ArelBGK1JDM0tnRWY2TUtQSWZIWXVxdlpPWHVWRGc9PQo=",
+      "sha256": "7a75d0ac23347595e864f05cb4e599c3d3e80ec574fe44aa12d0c04ed9ee011e",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.96_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.95/StudioPro-AI-Lab_0.1.0-alpha.35.95_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDVoQi9SMzBjclFoZlZWNDdtK01OV2dWZWtqWGhLQWZtZFZtSkwrUUc5aGZaWE1OL3plWDJYMnZOT1dQUmhGWVY0UnR2SExkakNncmRCeis5aVlMZGdzPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTIwNjIyCWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45NV94NjQtc2V0dXAubnNpcy56aXAKSzdMcWtYbkVHWmF6L0pPUEZRL1lMOXU4MGhrcWg1Mlg0eGgyTGI4UFIvZlNDYjR6K243Z0M5RG5OUUs3RUJPcE1XRzNuMGpTRjQyeHAzVHE0K2RxRFE9PQo=",
-      "sha256": "83a5c1782f353c5de30b934f13d7cbc1afc7614a46d82e2cd920a0f29160d4f8",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.95_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.96/StudioPro-AI-Lab_0.1.0-alpha.35.96_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDQ5ajVqZzd5UDlHNkI3OXVuY1VnSFdEdC9LMFFaajVnazNEeDdpc3h5K2NWVmpad2NYaEJrUmcxK1g1d09tV29Na2ZqWU5qdHVxQnEwYjBJcFI4cFF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTYwNjM1CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS45Nl94NjQtc2V0dXAubnNpcy56aXAKMDlzSFVkSTczSTBHVWhpRlc3Qm5PM1pEUXdoTjNUNE42Z1RCaVF1ZGxFY2czYUx2cVBWVWRzL29tMWllc2FVUjNXdW5CUW5kWXJrVUJnSlY4RDZoQVE9PQo=",
+      "sha256": "86945b3bfad1a4df86cf003a5a6c96888b9f73d26f18ac3b9bc6af525384bfff",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.96_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-22T06:25:23.689183Z"
+  "build_date": "2026-12-22T17:31:01.055098Z"
 }
