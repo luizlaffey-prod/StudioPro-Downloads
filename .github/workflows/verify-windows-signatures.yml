@@ -2,6 +2,10 @@ name: Verify Windows distribution signatures
 on:
   workflow_dispatch:
     inputs:
+      audio_service_probe:
+        description: Temporarily start and restore built-in audio services in the ephemeral inventory runner
+        type: boolean
+        default: false
       environment_probe:
         description: Inventory only on the same disposable runner, without installer/app execution
         type: boolean
@@ -68,6 +72,73 @@ jobs:
           $result = @{schema=1;runner='windows-2022';environment='github-hosted';userInteractive=[Environment]::UserInteractive;processSessionId=[Diagnostics.Process]::GetCurrentProcess().SessionId;webView2Versions=$versions;waveOutDeviceCount=$audioDevices;audioServiceStatus=[string]$audioService.Status;installerExecuted=$false;appExecuted=$false;settingsChanged=$false;utc=[DateTime]::UtcNow.ToString('o')}
           Write-Output ('STUDIOPRO_NATIVE_CAPABILITY=' + ($result | ConvertTo-Json -Depth 5 -Compress))
           'Native capability inventory only; no product installed, launched, updated or configured.' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+      - name: Probe built-in audio services and WASAPI, then restore their prior state
+        if: ${{ inputs.environment_probe && inputs.audio_service_probe }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REPOSITORY -ne 'luizlaffey-prod/StudioPro-Downloads') { throw 'Repository mismatch' }
+          if ('${{ runner.environment }}' -ne 'github-hosted') { throw 'Ephemeral hosted runner required' }
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Collections.Generic;
+          using System.Runtime.InteropServices;
+          public static class StudioProWasapiInventory {
+           [DllImport("ole32.dll", ExactSpelling=true)] static extern int CoCreateInstance(ref Guid c,IntPtr outer,uint context,ref Guid iid,out IntPtr result);
+           [UnmanagedFunctionPointer(CallingConvention.StdCall)] delegate int EnumEndpoints(IntPtr self,int flow,uint state,out IntPtr devices);
+           [UnmanagedFunctionPointer(CallingConvention.StdCall)] delegate int CollectionCount(IntPtr self,out uint count);
+           public static Dictionary<string,object> Count(int flow,uint state) {
+            IntPtr e=IntPtr.Zero,d=IntPtr.Zero;
+            var cls=new Guid("BCDE0395-E52F-467C-8E3D-C4579291692E");
+            var iid=new Guid("A95664D2-9614-4F35-A746-DE8DB63617E6");
+            var r=new Dictionary<string,object>();
+            try {
+             int hr=CoCreateInstance(ref cls,IntPtr.Zero,1,ref iid,out e);r["createHr"]="0x"+unchecked((uint)hr).ToString("X8");
+             if(hr<0)return r;
+             var method=Marshal.GetDelegateForFunctionPointer<EnumEndpoints>(Marshal.ReadIntPtr(Marshal.ReadIntPtr(e),3*IntPtr.Size));
+             hr=method(e,flow,state,out d);r["enumerateHr"]="0x"+unchecked((uint)hr).ToString("X8");
+             if(hr<0)return r;
+             var get=Marshal.GetDelegateForFunctionPointer<CollectionCount>(Marshal.ReadIntPtr(Marshal.ReadIntPtr(d),3*IntPtr.Size));
+             uint n;hr=get(d,out n);r["countHr"]="0x"+unchecked((uint)hr).ToString("X8");if(hr>=0)r["count"]=n;
+             return r;
+            } finally {if(d!=IntPtr.Zero)Marshal.Release(d);if(e!=IntPtr.Zero)Marshal.Release(e);}
+           }
+          }
+          
+          '@
+          function Read-Wasapi {
+           return @{renderActive=[StudioProWasapiInventory]::Count(0,1);renderAll=[StudioProWasapiInventory]::Count(0,15);captureActive=[StudioProWasapiInventory]::Count(1,1);captureAll=[StudioProWasapiInventory]::Count(1,15)}
+          }
+          function Read-Services {
+           return @(foreach($name in @('AudioEndpointBuilder','Audiosrv')) { $s=Get-Service -Name $name; @{name=$name;status=[string]$s.Status;startType=[string]$s.StartType} })
+          }
+          $initial=Read-Services
+          $before=Read-Wasapi
+          $attempt=@();$after=$null;$afterServices=$null;$failure=$null;$restoration=@()
+          try {
+           foreach($row in $initial) {
+            $s=Get-Service -Name $row.name
+            if($s.StartType -eq 'Disabled') { Set-Service -Name $row.name -StartupType Manual }
+            if($s.Status -ne 'Running') { Start-Service -Name $row.name; (Get-Service -Name $row.name).WaitForStatus('Running',[TimeSpan]::FromSeconds(20)) }
+            $attempt+=@{name=$row.name;running=((Get-Service -Name $row.name).Status -eq 'Running')}
+           }
+           $afterServices=Read-Services
+           $after=Read-Wasapi
+          } catch { $failure=@{type=$_.Exception.GetType().Name;hresult=$_.Exception.HResult};$afterServices=Read-Services;$after=Read-Wasapi }
+          finally {
+           foreach($row in @($initial[1],$initial[0])) {
+            try {
+             $s=Get-Service -Name $row.name
+             if($row.status -eq 'Stopped' -and $s.Status -ne 'Stopped') { Stop-Service -Name $row.name; (Get-Service -Name $row.name).WaitForStatus('Stopped',[TimeSpan]::FromSeconds(20)) }
+             if([string](Get-Service -Name $row.name).StartType -ne $row.startType) { Set-Service -Name $row.name -StartupType $row.startType }
+             $s=Get-Service -Name $row.name
+             $restoration+=@{name=$row.name;restored=([string]$s.Status -eq $row.status -and [string]$s.StartType -eq $row.startType)}
+            } catch { $restoration+=@{name=$row.name;restored=$false;hresult=$_.Exception.HResult} }
+           }
+          }
+          $result=@{schema=1;environment='github-hosted';servicesBefore=$initial;wasapiBefore=$before;startAttempts=$attempt;servicesAfterStart=$afterServices;wasapiAfterStart=$after;failure=$failure;restoration=$restoration;driverInstalled=$false;securityOrLicenseBypassed=$false;appExecuted=$false;physicalAudioProved=$false;utc=[DateTime]::UtcNow.ToString('o')}
+          Write-Output ('STUDIOPRO_AUDIO_SERVICE_PROBE=' + ($result | ConvertTo-Json -Depth 8 -Compress))
+          if(@($restoration | Where-Object {-not $_.restored}).Count) { throw 'Ephemeral service restoration failed' }
       - name: Verify exact draft installer and extracted payloads without executing them
         if: ${{ !inputs.environment_probe }}
         shell: pwsh
