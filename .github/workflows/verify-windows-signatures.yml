@@ -199,6 +199,7 @@ jobs:
           try {$denied=Probe-Writer}finally{$held.Dispose()}
           $released=Probe-Writer
           if($denied -ne 10 -or $released -ne 0){throw 'Cross-process Windows share exclusion failed'}
+          Write-Output 'STUDIOPRO_BASELINE_STAGE=OS_SHARE_EXCLUSION_PASSED'
           $osExclusion=@{separateWriterDenied=$true;writerAllowedAfterRelease=$true;syntheticCheckpoint=$true;productRollbackProved=$false}
           $results=@();$index=0
           foreach($baselineCase in $profiles) {
@@ -215,7 +216,8 @@ jobs:
            $app=Join-Path $installed $baselineCase.exe
            if((Get-FileHash -LiteralPath $app -Algorithm SHA256).Hash -cne $payloadHash){throw 'Installed binary differs from verified payload'}
            if((Get-AuthenticodeSignature -LiteralPath $app).Status -ne 'Valid'){throw 'Installed payload trust failed'}
-           $rules=@('StudioPro-QA-App-'+$index,'StudioPro-QA-WebView-'+$index);$process=$null;$forced=$false;$observed=$null
+           Write-Output ('STUDIOPRO_BASELINE_STAGE=' + (@{product=$baselineCase.product;version=$baselineCase.version;stage='installed_payload_and_trust_passed';candidateTested=$false} | ConvertTo-Json -Compress))
+           $rules=@(('StudioPro-QA-App-'+$index),('StudioPro-QA-WebView-'+$index));$process=$null;$forced=$false;$observed=$null
            try {
             New-NetFirewallRule -Name $rules[0] -DisplayName $rules[0] -Direction Outbound -Action Block -Program $app -Profile Any | Out-Null
             New-NetFirewallRule -Name $rules[1] -DisplayName $rules[1] -Direction Outbound -Action Block -Program $webview -Profile Any | Out-Null
@@ -249,6 +251,7 @@ jobs:
             if($observed.readyState -ne 'complete' -or $observed.bodyCharacters -lt 30 -or -not $observed.tauriIpcPresent){throw 'Installed native baseline not rendered'}
             if($observed.pcm.frames -ne 24000 -or $observed.pcm.sampleRate -ne 48000 -or $observed.pcm.peak -lt .249 -or $observed.pcm.peak -gt .251 -or $observed.pcm.rms -lt .17 -or $observed.pcm.rms -gt .18){throw 'WebView2 synthetic offline PCM failed'}
             if($baselineCase.product -eq 'studio' -and $observed.journalAbsent -ne $true){throw 'Fresh baseline native journal read did not return absent'}
+            Write-Output ('STUDIOPRO_BASELINE_STAGE=' + (@{product=$baselineCase.product;stage='native_WebView2_and_offline_PCM_passed';observed=$observed;candidateTested=$false} | ConvertTo-Json -Depth 8 -Compress))
            } finally {
             if($process -and -not $process.HasExited){$process.CloseMainWindow() | Out-Null;if(-not $process.WaitForExit(6000)){$forced=$true;$process.Kill($true);$process.WaitForExit(10000) | Out-Null}}
             if($process){$process.Dispose()}
