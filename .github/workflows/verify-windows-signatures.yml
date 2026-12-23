@@ -2,6 +2,10 @@ name: Verify Windows distribution signatures
 on:
   workflow_dispatch:
     inputs:
+      public_baseline_smoke:
+        description: Test only the three existing public baseline installers in the disposable host
+        type: boolean
+        default: false
       audio_service_probe:
         description: Temporarily start and restore built-in audio services in the ephemeral inventory runner
         type: boolean
@@ -139,6 +143,126 @@ jobs:
           $result=@{schema=1;environment='github-hosted';servicesBefore=$initial;wasapiBefore=$before;startAttempts=$attempt;servicesAfterStart=$afterServices;wasapiAfterStart=$after;failure=$failure;restoration=$restoration;driverInstalled=$false;securityOrLicenseBypassed=$false;appExecuted=$false;physicalAudioProved=$false;utc=[DateTime]::UtcNow.ToString('o')}
           Write-Output ('STUDIOPRO_AUDIO_SERVICE_PROBE=' + ($result | ConvertTo-Json -Depth 8 -Compress))
           if(@($restoration | Where-Object {-not $_.restored}).Count) { throw 'Ephemeral service restoration failed' }
+      - name: Public baseline installation, native WebView2 and offline PCM controls
+        if: ${{ inputs.environment_probe && inputs.public_baseline_smoke }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if($env:GITHUB_REPOSITORY -ne 'luizlaffey-prod/StudioPro-Downloads' -or '${{ runner.environment }}' -ne 'github-hosted'){throw 'Wrong repository/host'}
+          Remove-Item Env:GH_TOKEN
+          $root=Join-Path $env:RUNNER_TEMP 'StudioPro-Public-Baseline-Control'
+          if(Test-Path -LiteralPath $root){throw 'Fresh baseline root required'}
+          New-Item -ItemType Directory -Path $root | Out-Null
+          $seven=Join-Path $env:ProgramFiles '7-Zip/7z.exe'
+          if(-not(Test-Path -LiteralPath $seven)){throw 'Existing extractor absent'}
+          $webviews=@(Get-ChildItem -Path "${env:ProgramFiles(x86)}/Microsoft/EdgeWebView/Application/*/msedgewebview2.exe" -File | Sort-Object FullName -Descending)
+          if(-not $webviews.Count){throw 'Existing WebView2 runtime absent'}
+          $webview=$webviews[0].FullName
+          if(@(Get-NetFirewallProfile | Where-Object {-not $_.Enabled}).Count){throw 'Firewall protection not enabled; will not launch baseline'}
+          function Cdp-Evaluate([string]$url,[string]$expression) {
+           $socket=[Net.WebSockets.ClientWebSocket]::new();$cancel=[Threading.CancellationTokenSource]::new(15000)
+           try {
+            $socket.ConnectAsync([uri]$url,$cancel.Token).GetAwaiter().GetResult()
+            $request=@{id=7;method='Runtime.evaluate';params=@{expression=$expression;returnByValue=$true;awaitPromise=$true}} | ConvertTo-Json -Depth 8 -Compress
+            $bytes=[Text.Encoding]::UTF8.GetBytes($request);$socket.SendAsync([ArraySegment[byte]]::new($bytes),[Net.WebSockets.WebSocketMessageType]::Text,$true,$cancel.Token).GetAwaiter().GetResult()
+            do {
+             $stream=[IO.MemoryStream]::new()
+             do {$buffer=[byte[]]::new(65536);$read=$socket.ReceiveAsync([ArraySegment[byte]]::new($buffer),$cancel.Token).GetAwaiter().GetResult();$stream.Write($buffer,0,$read.Count)} while(-not $read.EndOfMessage)
+             $message=[Text.Encoding]::UTF8.GetString($stream.ToArray()) | ConvertFrom-Json;$stream.Dispose()
+            } while($message.id -ne 7)
+            if($message.error -or $message.result.exceptionDetails){throw 'Native WebView evaluation failed'}
+            return $message.result.result.value
+           } finally {$socket.Dispose();$cancel.Dispose()}
+          }
+          function Run-Installer([string]$exe,[string[]]$arguments) {
+           $start=[Diagnostics.ProcessStartInfo]::new($exe);$start.UseShellExecute=$false
+           foreach($arg in $arguments){$start.ArgumentList.Add($arg)}
+           $p=[Diagnostics.Process]::Start($start)
+           try {if(-not $p.WaitForExit(180000)){$p.Kill($true);throw 'Owned installer timed out'};if($p.ExitCode -ne 0){throw 'Owned installer returned failure'}} finally {$p.Dispose()}
+          }
+          $profiles='[{"product":"studio","version":"0.1.0-alpha.35.96","exe":"studiopro-ai-lab.exe","url":"https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.96/StudioPro-AI-Lab_0.1.0-alpha.35.96_x64-setup.exe","sha256":"790a01a7c9ce95a6a733fdbf2254f8a6fec65a3845f7c8a04a634bec600aa557"},{"product":"remote","version":"0.3.85","exe":"studiopro-remote-manager.exe","url":"https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/remote-0.3.85/StudioPro-Remote-Manager_0.3.85_x64-setup.exe","sha256":"3fb39787274352d889b2472ec3a72f2695db47c9f97a80345b716482f2cd8326"},{"product":"commercial","version":"0.1.28","exe":"app.exe","url":"https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/commercial-0.1.28/StudioPro-Commercial-Manager_0.1.28_x64-setup.exe","sha256":"45ba766a8b445482dc9ca13aeff54d65ae365528fc390c9604ab717e62763537"}]' | ConvertFrom-Json
+          $checkpoint=Join-Path $root 'synthetic-switch-checkpoint.json'
+          [IO.File]::WriteAllText($checkpoint,'{"revision":1,"synthetic":true}')
+          $checkpointHash=(Get-FileHash -LiteralPath $checkpoint -Algorithm SHA256).Hash
+          $child=Join-Path $root 'synthetic-lock-child.ps1'
+          [IO.File]::WriteAllText($child,@'
+          param([string]$Path)
+          try {$f=[IO.File]::Open($Path,[IO.FileMode]::Open,[IO.FileAccess]::Write,[IO.FileShare]::ReadWrite);$f.Dispose();exit 0}
+          catch [IO.IOException] {if(($_.Exception.HResult -band 65535) -in @(32,33)){exit 10};exit 20}
+          '@)
+          function Probe-Writer {
+           $s=[Diagnostics.ProcessStartInfo]::new((Join-Path $PSHOME 'pwsh.exe'));$s.UseShellExecute=$false
+           foreach($a in @('-NoLogo','-NoProfile','-NonInteractive','-File',$child,'-Path',$checkpoint)){$s.ArgumentList.Add($a)}
+           $p=[Diagnostics.Process]::Start($s);try{if(-not $p.WaitForExit(10000)){$p.Kill($true);throw 'Owned lock contender timeout'};return $p.ExitCode}finally{$p.Dispose()}
+          }
+          $held=[IO.File]::Open($checkpoint,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+          try {$denied=Probe-Writer}finally{$held.Dispose()}
+          $released=Probe-Writer
+          if($denied -ne 10 -or $released -ne 0){throw 'Cross-process Windows share exclusion failed'}
+          $osExclusion=@{separateWriterDenied=$true;writerAllowedAfterRelease=$true;syntheticCheckpoint=$true;productRollbackProved=$false}
+          $results=@();$index=0
+          foreach($baselineCase in $profiles) {
+           $index++;$owned=Join-Path $root $baselineCase.product;New-Item -ItemType Directory -Path $owned | Out-Null
+           $setup=Join-Path $owned 'setup.exe';Invoke-WebRequest -Uri $baselineCase.url -OutFile $setup
+           if((Get-FileHash -LiteralPath $setup -Algorithm SHA256).Hash.ToLowerInvariant() -cne $baselineCase.sha256){throw 'Public baseline hash mismatch'}
+           $signature=Get-AuthenticodeSignature -LiteralPath $setup
+           if($signature.Status -ne 'Valid' -or $null -eq $signature.TimeStamperCertificate -or $signature.SignerCertificate.GetNameInfo([Security.Cryptography.X509Certificates.X509NameType]::SimpleName,$false) -cne 'Luiz Laffey Productions'){throw 'Public baseline signature trust failed'}
+           $extract=Join-Path $owned 'extracted'; & $seven x -y "-o$extract" $setup | Out-Null;if($LASTEXITCODE -ne 0){throw 'Baseline extraction failed'}
+           $main=@(Get-ChildItem -LiteralPath $extract -Recurse -File | Where-Object {$_.Name -ceq $baselineCase.exe});if($main.Count -ne 1){throw 'Main payload ambiguous'}
+           $payloadHash=(Get-FileHash -LiteralPath $main[0].FullName -Algorithm SHA256).Hash
+           $installed=Join-Path $owned 'installed'
+           Run-Installer $setup @('/S',"/D=$installed")
+           $app=Join-Path $installed $baselineCase.exe
+           if((Get-FileHash -LiteralPath $app -Algorithm SHA256).Hash -cne $payloadHash){throw 'Installed binary differs from verified payload'}
+           if((Get-AuthenticodeSignature -LiteralPath $app).Status -ne 'Valid'){throw 'Installed payload trust failed'}
+           $rules=@('StudioPro-QA-App-'+$index,'StudioPro-QA-WebView-'+$index);$process=$null;$forced=$false;$observed=$null
+           try {
+            New-NetFirewallRule -Name $rules[0] -DisplayName $rules[0] -Direction Outbound -Action Block -Program $app -Profile Any | Out-Null
+            New-NetFirewallRule -Name $rules[1] -DisplayName $rules[1] -Direction Outbound -Action Block -Program $webview -Profile Any | Out-Null
+            foreach($name in $rules){if((Get-NetFirewallRule -Name $name).Enabled -ne 'True'){throw 'Expected application network block absent'}}
+            $port=9221+$index
+            $start=[Diagnostics.ProcessStartInfo]::new($app);$start.UseShellExecute=$false;$start.WorkingDirectory=$installed
+            $safe=@{};foreach($name in @('SystemRoot','WINDIR','TEMP','TMP','USERPROFILE','LOCALAPPDATA','APPDATA','ProgramFiles','ProgramFiles(x86)','PATH','COMSPEC','NUMBER_OF_PROCESSORS','PROCESSOR_ARCHITECTURE','OS','PATHEXT')){if(Test-Path "Env:$name"){$safe[$name]=[Environment]::GetEnvironmentVariable($name)}}
+            $start.Environment.Clear();foreach($name in $safe.Keys){$start.Environment[$name]=$safe[$name]}
+            $start.Environment['WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS']="--remote-debugging-port=$port"
+            $process=[Diagnostics.Process]::Start($start)
+            $page=$null;$until=[DateTime]::UtcNow.AddSeconds(40)
+            do {
+             try {
+              $listeners=@(Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue)
+              if(@($listeners | Where-Object {$_.LocalAddress -notin @('127.0.0.1','::1')}).Count){throw 'Debugger must remain loopback-only'}
+              if($listeners.Count){$pages=@(Invoke-RestMethod -Uri "http://127.0.0.1:$port/json/list" -TimeoutSec 2);$page=@($pages | Where-Object {$_.type -eq 'page' -and $_.url -match '^(https?://tauri\.localhost|tauri://localhost)'}) | Select-Object -First 1}
+             }catch {$page=$null}
+             if(-not $page){Start-Sleep -Milliseconds 250}
+            }while(-not $page -and [DateTime]::UtcNow -lt $until -and -not $process.HasExited)
+            if(-not $page){throw 'Native installed baseline WebView target not observed'}
+            $expr=@'
+          (async()=>{
+           const context=new OfflineAudioContext(1,24000,48000);const osc=context.createOscillator(),gain=context.createGain();osc.frequency.value=440;gain.gain.value=.25;osc.connect(gain).connect(context.destination);osc.start(0);osc.stop(.5);const buffer=await context.startRendering();const values=buffer.getChannelData(0);let peak=0,energy=0;for(const value of values){peak=Math.max(peak,Math.abs(value));energy+=value*value}
+           const ipc=typeof window.__TAURI_INTERNALS__?.invoke==='function';let journalAbsent=null;
+           if(ipc&&window.__QA_STUDIO_BASELINE__===true){journalAbsent=(await window.__TAURI_INTERNALS__.invoke('read_remote_configuration_journal'))===null}
+           return {readyState:document.readyState,bodyCharacters:document.body.innerText.length,tauriIpcPresent:ipc,journalAbsent,pcm:{frames:buffer.length,sampleRate:buffer.sampleRate,peak,rms:Math.sqrt(energy/values.length),offline:true,physicalAudio:false}};
+          })()
+          '@
+            if($baselineCase.product -eq 'studio'){Cdp-Evaluate $page.webSocketDebuggerUrl 'window.__QA_STUDIO_BASELINE__=true' | Out-Null}
+            $observed=Cdp-Evaluate $page.webSocketDebuggerUrl $expr
+            if($observed.readyState -ne 'complete' -or $observed.bodyCharacters -lt 30 -or -not $observed.tauriIpcPresent){throw 'Installed native baseline not rendered'}
+            if($observed.pcm.frames -ne 24000 -or $observed.pcm.sampleRate -ne 48000 -or $observed.pcm.peak -lt .249 -or $observed.pcm.peak -gt .251 -or $observed.pcm.rms -lt .17 -or $observed.pcm.rms -gt .18){throw 'WebView2 synthetic offline PCM failed'}
+            if($baselineCase.product -eq 'studio' -and $observed.journalAbsent -ne $true){throw 'Fresh baseline native journal read did not return absent'}
+           } finally {
+            if($process -and -not $process.HasExited){$process.CloseMainWindow() | Out-Null;if(-not $process.WaitForExit(6000)){$forced=$true;$process.Kill($true);$process.WaitForExit(10000) | Out-Null}}
+            if($process){$process.Dispose()}
+            foreach($name in $rules){Remove-NetFirewallRule -Name $name -ErrorAction SilentlyContinue}
+           }
+           $uninstall=Join-Path $installed 'uninstall.exe';if(-not(Test-Path -LiteralPath $uninstall)){throw 'Owned uninstall executable absent'}
+           if((Get-AuthenticodeSignature -LiteralPath $uninstall).Status -ne 'Valid'){throw 'Uninstaller trust failed'}
+           Run-Installer $uninstall @('/S')
+           $until=[DateTime]::UtcNow.AddSeconds(15);while((Test-Path -LiteralPath $app) -and [DateTime]::UtcNow -lt $until){Start-Sleep -Milliseconds 200}
+           if(Test-Path -LiteralPath $app){throw 'Owned baseline binary remains after uninstall'}
+           $results+=@{product=$baselineCase.product;version=$baselineCase.version;baselineControlOnly=$true;setupSha256=$baselineCase.sha256;signatureValid=$true;installedPayloadMatches=$true;render=$observed;ownedProcessForceCleanup=$forced;uninstalled=$true;candidateTested=$false;physicalAudioProved=$false}
+          }
+          if((Get-FileHash -LiteralPath $checkpoint -Algorithm SHA256).Hash -cne $checkpointHash){throw 'Synthetic checkpoint changed'}
+          Write-Output ('STUDIOPRO_PUBLIC_BASELINE_SMOKE=' + (@{schema=1;results=$results;osExclusion=$osExclusion;checkpointUnchanged=$true;candidateTested=$false;radioTouched=$false;privateSourceUploaded=$false;paidCalls=0;published=$false} | ConvertTo-Json -Depth 12 -Compress))
       - name: Verify exact draft installer and extracted payloads without executing them
         if: ${{ !inputs.environment_probe }}
         shell: pwsh
