@@ -1,5 +1,4 @@
 name: Verify Windows distribution signatures
-run-name: ${{ inputs.environment_probe && format('Native control: {0}', inputs.product) || format('Signature: {0}', inputs.product) }}
 on:
   workflow_dispatch:
     inputs:
@@ -206,8 +205,6 @@ jobs:
           if($denied -ne 10 -or $released -ne 0){throw 'Cross-process Windows share exclusion failed'}
           Write-Output 'STUDIOPRO_BASELINE_STAGE=OS_SHARE_EXCLUSION_PASSED'
           $osExclusion=@{separateWriterDenied=$true;writerAllowedAfterRelease=$true;syntheticCheckpoint=$true;productRollbackProved=$false}
-          $profiles=@($profiles | Where-Object {$_.product -ceq $env:PRODUCT})
-          if($profiles.Count -ne 1){throw 'Exactly one public baseline product required'}
           $results=@();$failures=@();$index=0
           foreach($baselineCase in $profiles) {
            $installed=$null;$app=$null
@@ -275,7 +272,7 @@ jobs:
            if(Test-Path -LiteralPath $app){throw 'Owned baseline binary remains after uninstall'}
            $results+=@{product=$baselineCase.product;version=$baselineCase.version;baselineControlOnly=$true;setupSha256=$baselineCase.sha256;signatureValid=$true;installedPayloadMatches=$true;render=$observed;ownedProcessForceCleanup=$forced;uninstalled=$true;candidateTested=$false;physicalAudioProved=$false}
            } catch {
-            $failures+=@{product=$baselineCase.product;version=$baselineCase.version;errorType=$_.Exception.GetType().Name;hresult=$_.Exception.HResult;scriptLine=$_.InvocationInfo.ScriptLineNumber;errorId=$_.FullyQualifiedErrorId;reason=(([string]$_.Exception.Message -replace '[A-Za-z]:\\[^\s]+','[owned-path]') -replace 'https?://[^\s]+','[url]');candidateTested=$false}
+            $failures+=@{product=$baselineCase.product;version=$baselineCase.version;errorType=$_.Exception.GetType().Name;hresult=$_.Exception.HResult;candidateTested=$false}
             if($installed -and (Test-Path -LiteralPath $installed)) {
              $cleanup=Join-Path $installed 'uninstall.exe'
              if((Test-Path -LiteralPath $cleanup) -and (Get-AuthenticodeSignature -LiteralPath $cleanup).Status -eq 'Valid') {
