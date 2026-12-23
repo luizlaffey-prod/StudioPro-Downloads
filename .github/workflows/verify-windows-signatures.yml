@@ -2,6 +2,10 @@ name: Verify Windows distribution signatures
 on:
   workflow_dispatch:
     inputs:
+      environment_probe:
+        description: Inventory only on the same disposable runner, without installer/app execution
+        type: boolean
+        default: false
       product:
         description: Canonical StudioPro product; fixes allowed roles, version and asset names
         required: true
@@ -44,7 +48,28 @@ jobs:
       SETUP_SHA256: ${{ inputs.setup_sha256 }}
       PAYLOAD_MANIFEST: ${{ inputs.payload_manifest }}
     steps:
+      - name: Inventory native test capability without installing or launching a product
+        if: ${{ inputs.environment_probe }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ($env:GITHUB_REPOSITORY -ne 'luizlaffey-prod/StudioPro-Downloads') { throw 'Repository mismatch' }
+          if ('${{ runner.environment }}' -ne 'github-hosted') { throw 'Disposable standard runner required' }
+          Add-Type -TypeDefinition 'using System.Runtime.InteropServices; public static class StudioProQaAudioInventory { [DllImport("winmm.dll")] public static extern uint waveOutGetNumDevs(); }'
+          $audioDevices = [StudioProQaAudioInventory]::waveOutGetNumDevs()
+          $webView2Client = '{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}'
+          $versions = @()
+          foreach ($key in @("HKLM:\SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\$webView2Client", "HKCU:\SOFTWARE\Microsoft\EdgeUpdate\Clients\$webView2Client")) {
+            $value = Get-ItemPropertyValue -LiteralPath $key -Name pv -ErrorAction SilentlyContinue
+            $parsed = $null
+            if ([version]::TryParse([string]$value, [ref]$parsed) -and $parsed -gt [version]'0.0.0.0') { $versions += [string]$parsed }
+          }
+          $audioService = Get-Service -Name Audiosrv -ErrorAction SilentlyContinue
+          $result = @{schema=1;runner='windows-2022';environment='github-hosted';userInteractive=[Environment]::UserInteractive;processSessionId=[Diagnostics.Process]::GetCurrentProcess().SessionId;webView2Versions=$versions;waveOutDeviceCount=$audioDevices;audioServiceStatus=[string]$audioService.Status;installerExecuted=$false;appExecuted=$false;settingsChanged=$false;utc=[DateTime]::UtcNow.ToString('o')}
+          Write-Output ('STUDIOPRO_NATIVE_CAPABILITY=' + ($result | ConvertTo-Json -Depth 5 -Compress))
+          'Native capability inventory only; no product installed, launched, updated or configured.' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
       - name: Verify exact draft installer and extracted payloads without executing them
+        if: ${{ !inputs.environment_probe }}
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
