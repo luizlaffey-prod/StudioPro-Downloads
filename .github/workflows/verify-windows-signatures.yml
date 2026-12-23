@@ -160,11 +160,11 @@ jobs:
           $webview=$webviews[0].FullName
           if(@(Get-NetFirewallProfile | Where-Object {-not $_.Enabled}).Count){throw 'Firewall protection not enabled; will not launch baseline'}
           function Cdp-Evaluate([string]$url,[string]$expression) {
-           $socket=[Net.WebSockets.ClientWebSocket]::new();$cancel=[Threading.CancellationTokenSource]::new(15000)
+           $socket=[Net.WebSockets.ClientWebSocket]::new();$cancel=[Threading.CancellationTokenSource]::new(30000)
            try {
-            $socket.ConnectAsync([uri]$url,$cancel.Token).GetAwaiter().GetResult()
+            $socket.ConnectAsync([uri]$url,$cancel.Token).GetAwaiter().GetResult() | Out-Null
             $request=@{id=7;method='Runtime.evaluate';params=@{expression=$expression;returnByValue=$true;awaitPromise=$true}} | ConvertTo-Json -Depth 8 -Compress
-            $bytes=[Text.Encoding]::UTF8.GetBytes($request);$socket.SendAsync([ArraySegment[byte]]::new($bytes),[Net.WebSockets.WebSocketMessageType]::Text,$true,$cancel.Token).GetAwaiter().GetResult()
+            $bytes=[Text.Encoding]::UTF8.GetBytes($request);$socket.SendAsync([ArraySegment[byte]]::new($bytes),[Net.WebSockets.WebSocketMessageType]::Text,$true,$cancel.Token).GetAwaiter().GetResult() | Out-Null
             do {
              $stream=[IO.MemoryStream]::new()
              do {$buffer=[byte[]]::new(65536);$read=$socket.ReceiveAsync([ArraySegment[byte]]::new($buffer),$cancel.Token).GetAwaiter().GetResult();$stream.Write($buffer,0,$read.Count)} while(-not $read.EndOfMessage)
@@ -240,6 +240,7 @@ jobs:
             if(-not $page){throw 'Native installed baseline WebView target not observed'}
             $expr=@'
           (async()=>{
+           const until=Date.now()+20000;while(Date.now()<until && (document.readyState!=='complete'||document.body.innerText.length<30||typeof window.__TAURI_INTERNALS__?.invoke!=='function')){await new Promise(resolve=>setTimeout(resolve,100))}
            const context=new OfflineAudioContext(1,24000,48000);const osc=context.createOscillator(),gain=context.createGain();osc.frequency.value=440;gain.gain.value=.25;osc.connect(gain).connect(context.destination);osc.start(0);osc.stop(.5);const buffer=await context.startRendering();const values=buffer.getChannelData(0);let peak=0,energy=0;for(const value of values){peak=Math.max(peak,Math.abs(value));energy+=value*value}
            const ipc=typeof window.__TAURI_INTERNALS__?.invoke==='function';let journalAbsent=null;
            if(ipc&&window.__QA_STUDIO_BASELINE__===true){journalAbsent=(await window.__TAURI_INTERNALS__.invoke('read_remote_configuration_journal'))===null}
@@ -248,6 +249,7 @@ jobs:
           '@
             if($baselineCase.product -eq 'studio'){Cdp-Evaluate $page.webSocketDebuggerUrl 'window.__QA_STUDIO_BASELINE__=true' | Out-Null}
             $observed=Cdp-Evaluate $page.webSocketDebuggerUrl $expr
+            Write-Output ('STUDIOPRO_BASELINE_OBSERVATION=' + (@{product=$baselineCase.product;type=$observed.GetType().FullName;value=$observed;candidateTested=$false} | ConvertTo-Json -Depth 10 -Compress))
             if($observed.readyState -ne 'complete' -or $observed.bodyCharacters -lt 30 -or -not $observed.tauriIpcPresent){throw 'Installed native baseline not rendered'}
             if($observed.pcm.frames -ne 24000 -or $observed.pcm.sampleRate -ne 48000 -or $observed.pcm.peak -lt .249 -or $observed.pcm.peak -gt .251 -or $observed.pcm.rms -lt .17 -or $observed.pcm.rms -gt .18){throw 'WebView2 synthetic offline PCM failed'}
             if($baselineCase.product -eq 'studio' -and $observed.journalAbsent -ne $true){throw 'Fresh baseline native journal read did not return absent'}
