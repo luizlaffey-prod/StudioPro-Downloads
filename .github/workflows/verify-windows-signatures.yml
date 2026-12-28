@@ -22,6 +22,7 @@ on:
           - studio
           - remote
           - commercial
+          - procue
       release_id:
         description: Private draft release ID in this repository
         required: true
@@ -303,6 +304,7 @@ jobs:
             studio = @{ tag='^studio-(0\.1\.0-alpha\.[0-9]+\.[0-9]+)$'; public='StudioPro-AI-Lab'; internal='StudioPro AI Lab'; executable='studiopro-ai-lab.exe'; fpcalc=$true }
             remote = @{ tag='^remote-([0-9]+\.[0-9]+\.[0-9]+)$'; public='StudioPro-Remote-Manager'; internal='StudioPro Remote Manager'; executable='studiopro-remote-manager.exe'; fpcalc=$false }
             commercial = @{ tag='^commercial-([0-9]+\.[0-9]+\.[0-9]+)$'; public='StudioPro-Commercial-Manager'; internal='StudioPro Commercial Manager'; executable='app.exe'; fpcalc=$false }
+            procue = @{ tag='^procue-([0-9]+\.[0-9]+\.[0-9]+)$'; public='ProCue'; internal='ProCue'; executable='autocue.exe'; fpcalc=$true }
           }
           if (-not $profiles.ContainsKey($env:PRODUCT)) { throw 'Unsupported product' }
           $profile = $profiles[$env:PRODUCT]
