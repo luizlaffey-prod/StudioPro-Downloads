@@ -1,21 +1,21 @@
 {
-  "version": "0.1.0-alpha.35.100",
-  "release_id": "35CV",
-  "notes": "StudioPro35CV /0.1.0-alpha.35.100\n\nDiagnóstico das falhas de locução oficial: preserva códigos técnicos fechados, etapa observada e contadores já disponíveis; não transmite roteiro, áudio ou resposta privada do provedor. Corrige a contagem de rejeições como roteiros completos. Preserva consentimento, limites de envio e lotes legados durante atualização/rollback.\n\nEsta versão não altera tom selecionado, fatos, gerador, TTS, orçamento de chamadas, cadência, mixagem, cues, INTRO, comerciais, notícias ou programação. A causa da ausência de locução ainda será confirmada com os diagnósticos da janela natural; não há alegação de restauração comprovada.\n\nWindows:9componentes com assinatura oficial e timestamp verificados criptograficamente e peloWindows. macOSarm64: assinaturaad-hoc normal, sem notarização.\n\nVerificações:77TSfocados/20nativos/10QA/2controles35CU/3processos; RadioScript976PASS e3falhas reproduzidas na35CU. Windowsverificou assinaturas, sem executar aplicativo/instalador. Não houve escuta ou teste no ar nesta preparação.",
-  "pub_date": "2026-12-30T21:37:48Z",
+  "version": "0.1.0-alpha.35.101",
+  "release_id": "35CW",
+  "notes": "StudioPro 35CW\nCorrige uma falha ao renovar a sessão no download de locuções prontas, que podia bloquear novas locuções. A recuperação repete uma vez o download do mesmo áudio e preserva as validações e a configuração da emissora.",
+  "pub_date": "2026-12-31T05:20:27Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.100/StudioPro-AI-Lab_0.1.0-alpha.35.100_aarch64.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUHh5M2UyeWkzRmNvVU1SNW9rWEw1S3ZWVHhrS3FYNTArUVJJblcxZWorczhFcHczeXc1U2ZWT0JQRFgraFNNdEM2QTFDR1NGUTVLNW9Kb09Xbmw4MWc0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjY2NTI2CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS4xMDBfYWFyY2g2NC5hcHAudGFyLmd6Cng4ZWh6N29iZzRzakNFTmdmd3NMWCtrSE1mZVBpcnRXTStWZ3l4S3IrOW02SlJRM3h4Vk9kNWtxM1FCV0d0d20zNWNLQldGdnN6VGc2OGpQRXBXdUFRPT0K",
-      "sha256": "3720a89c6775bd6de204fd18e09b3c31e6bc2358fed431bbcdf48423ae8e865c",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.100_aarch64.app.tar.gz"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.101/StudioPro-AI-Lab_0.1.0-alpha.35.101_aarch64.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDZ1QjhZUWdrREJjVXJTTnNGditRWnFHQnh5YmhtRmJEdGFibWpydzdyZlJoem1qTWQyNUdhZXhMMDhIWExVa3h1bVNxby9xY0lhc1lQTkpVcUplV0FNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njk0Mzc0CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS4xMDFfYWFyY2g2NC5hcHAudGFyLmd6CjRUdWNLTlhCNFhmb1NmZURUYWx1eUtFWFF5NGNTSEQ4Sko2WWsxWWFLSzNQNlhXMXZIeEFsRVZrUzBqMlhBakxmM0hwZXNaRFRMcjlaclFrVUZyZ0RRPT0K",
+      "sha256": "6680889f3345b473ea721d7e09f4b00f9d24108fb127cef8ab86541b4eb6fdbd",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.101_aarch64.app.tar.gz"
     },
     "windows-x86_64": {
-      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.100/StudioPro-AI-Lab_0.1.0-alpha.35.100_x64-setup.nsis.zip",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDJSMUVTWkNFcllyVDhsWDR0c3I4R1YzblNGUHNacVZDNWovS0g1emZUUmtSdEd2Z2hTM2NhTE1GSERRUlRaa3NYY2Q3eWpEdzIyMkNQeCtrUlhlS1FVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NjY2NTI2CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS4xMDBfeDY0LXNldHVwLm5zaXMuemlwCnU1L3BPVjlTNVdQOXlubVViS0JkTzVWRUpuWUZmRThZS3ZZVDZQSTdwSThscVBMcnVZVHVuU3ZQb083aWdRNTFwMU5JaEJEUkRRVGtoVUMrUGZPRkNBPT0K",
-      "sha256": "305d992cb573f27bc9e0c43ef9ab5fd3a6f9575024e507c9ca14a236419779d7",
-      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.100_x64-setup.nsis.zip"
+      "url": "https://github.com/luizlaffey-prod/StudioPro-Downloads/releases/download/studio-0.1.0-alpha.35.101/StudioPro-AI-Lab_0.1.0-alpha.35.101_x64-setup.nsis.zip",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUSE9pQld2akwrUDBpZGVkOTRiNmx6dmhVVzhvS28vSkl3YVlzVVZ3OE9lVkRoQlEzSi93WkhCR0kwM3liT0JIUkkrOUtsMGRTRUY0NDF0Ni9oczhXVmJxTDZRYUR4MFFJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4Njk0Mzc1CWZpbGU6U3R1ZGlvUHJvLUFJLUxhYl8wLjEuMC1hbHBoYS4zNS4xMDFfeDY0LXNldHVwLm5zaXMuemlwCmhNMDVyMGFTdUVUelM4d3UwVVNiTTJzV29hYmE4NC9NUi9YanJjbFQ2VTJpcWRGZ1NqM0tYNE5UUm0vL0p1SUkvd1EvSExLdmlKdThLLzUzVmc1Z0RRPT0K",
+      "sha256": "95973cdd408e1e21599ae179f2568b96f87cc329c8947700e32b9543bdcd6239",
+      "package": "StudioPro-AI-Lab_0.1.0-alpha.35.101_x64-setup.nsis.zip"
     }
   },
-  "build_date": "2026-12-30T21:38:00.704398Z"
+  "build_date": "2026-12-31T05:20:39.135837Z"
 }
