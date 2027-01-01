@@ -77,6 +77,55 @@ jobs:
           $result = @{schema=1;runner='windows-2022';environment='github-hosted';userInteractive=[Environment]::UserInteractive;processSessionId=[Diagnostics.Process]::GetCurrentProcess().SessionId;webView2Versions=$versions;waveOutDeviceCount=$audioDevices;audioServiceStatus=[string]$audioService.Status;installerExecuted=$false;appExecuted=$false;settingsChanged=$false;utc=[DateTime]::UtcNow.ToString('o')}
           Write-Output ('STUDIOPRO_NATIVE_CAPABILITY=' + ($result | ConvertTo-Json -Depth 5 -Compress))
           'Native capability inventory only; no product installed, launched, updated or configured.' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+      - name: Compare read-only and read-write file flush handles in an owned disposable fixture
+        if: ${{ inputs.environment_probe }}
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          if($env:GITHUB_REPOSITORY -cne 'luizlaffey-prod/StudioPro-Downloads' -or '${{ runner.environment }}' -cne 'github-hosted'){throw 'OS_FLUSH_WRONG_HOST'}
+          Add-Type -TypeDefinition @'
+          using System;
+          using System.Collections.Generic;
+          using System.Runtime.InteropServices;
+          using Microsoft.Win32.SafeHandles;
+          public static class StudioProFlushHandleControlV1 {
+            [DllImport("kernel32.dll", EntryPoint="CreateFileW", CharSet=CharSet.Unicode, ExactSpelling=true, SetLastError=true)]
+            private static extern SafeFileHandle CreateFile(string path,uint access,uint share,IntPtr security,uint creation,uint flags,IntPtr template);
+            [DllImport("kernel32.dll", ExactSpelling=true, SetLastError=true)]
+            [return:MarshalAs(UnmanagedType.Bool)]
+            private static extern bool FlushFileBuffers(SafeFileHandle file);
+            public static Dictionary<string,object> Probe(string path,bool writable) {
+              uint access=writable ? 0xC0000000u : 0x80000000u;
+              using(var file=CreateFile(path,access,0,IntPtr.Zero,3,0x80,IntPtr.Zero)) {
+                if(file.IsInvalid) throw new InvalidOperationException("OS_FLUSH_OPEN_FAILED:"+Marshal.GetLastWin32Error());
+                bool flushed=FlushFileBuffers(file);
+                int error=flushed ? 0 : Marshal.GetLastWin32Error();
+                return new Dictionary<string,object> {{"access",writable ? "GENERIC_READ|GENERIC_WRITE" : "GENERIC_READ"},{"openSucceeded",true},{"flushSucceeded",flushed},{"win32Error",error}};
+              }
+            }
+          }
+          '@
+          $fixtureRoot=Join-Path $env:RUNNER_TEMP ('StudioPro-FlushHandle-'+[guid]::NewGuid().ToString('N'))
+          if(Test-Path -LiteralPath $fixtureRoot){throw 'OS_FLUSH_FRESH_ROOT_REQUIRED'}
+          New-Item -ItemType Directory -Path $fixtureRoot | Out-Null
+          $fixtureFile=Join-Path $fixtureRoot 'synthetic.bin'
+          $observed=$null
+          try {
+            $bytes=[Text.Encoding]::UTF8.GetBytes('STUDIOPRO_SYNTHETIC_FLUSH_HANDLE_CONTROL_v1')
+            $writer=[IO.File]::Open($fixtureFile,[IO.FileMode]::CreateNew,[IO.FileAccess]::Write,[IO.FileShare]::None)
+            try {$writer.Write($bytes,0,$bytes.Length)}finally{$writer.Dispose()}
+            $before=(Get-FileHash -LiteralPath $fixtureFile -Algorithm SHA256).Hash
+            $readOnly=[StudioProFlushHandleControlV1]::Probe($fixtureFile,$false)
+            $readWrite=[StudioProFlushHandleControlV1]::Probe($fixtureFile,$true)
+            $after=(Get-FileHash -LiteralPath $fixtureFile -Algorithm SHA256).Hash
+            $observed=@{schemaVersion=1;environment='github-hosted';runner='windows-2022';readOnly=$readOnly;readWrite=$readWrite;sameFileBytesUnchanged=($before -ceq $after);productInstalled=$false;productExecuted=$false;privateSourceUploaded=$false;newDriverOrService=$false;genericApiControlOnly=$true;utc=[DateTime]::UtcNow.ToString('o')}
+            Write-Output ('STUDIOPRO_WINDOWS_FLUSH_HANDLE_CONTROL='+($observed | ConvertTo-Json -Depth 6 -Compress))
+            if($readOnly.flushSucceeded -ne $false -or $readOnly.win32Error -ne 5 -or $readWrite.flushSucceeded -ne $true -or $readWrite.win32Error -ne 0 -or $before -cne $after){throw 'OS_FLUSH_CONTRACT_CONTROL_FAILED'}
+            'Generic Windows file-handle control passed: read-only flush denied(5), read-write flush accepted, bytes unchanged. No product or installer executed.' | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          }finally {
+            if(Test-Path -LiteralPath $fixtureFile){Remove-Item -LiteralPath $fixtureFile -ErrorAction Stop}
+            if(Test-Path -LiteralPath $fixtureRoot){Remove-Item -LiteralPath $fixtureRoot -ErrorAction Stop}
+          }
       - name: Probe built-in audio services and WASAPI, then restore their prior state
         if: ${{ inputs.environment_probe && inputs.audio_service_probe }}
         shell: pwsh
